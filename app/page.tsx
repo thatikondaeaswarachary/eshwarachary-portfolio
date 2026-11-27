@@ -1,0 +1,23 @@
+import Header from "./components/Header";
+import Banner from "./components/Banner";
+import Experience from "./components/Experience";
+import Projects from "./components/Projects";
+import About from "./components/About";
+import Certifications from "./components/Certifications";
+import Education from "./components/Education";
+import Footer from "./components/Footer";
+
+export default function Home(): React.JSX.Element {
+  return (
+    <main className="min-h-screen bg-[#110720] text-white">
+      <Header />
+      <Banner />
+      <Experience />
+      <Projects />
+      <About />
+      <Certifications />
+      <Education />
+      <Footer />
+    </main>
+  );
+}
