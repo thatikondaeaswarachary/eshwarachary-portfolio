@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRef } from "react";
+import { useRef, useEffect, useState } from "react";
 import {
   ArrowRight,
   Cpu,
@@ -11,6 +11,7 @@ import {
   Globe,
   MapPin,
 } from "@phosphor-icons/react/ssr";
+import ThreeSceneWrapper from "./ThreeSceneWrapper";
 
 const TOP_SKILLS = ["SQL", "Founder", "Machine Learning"];
 
@@ -20,6 +21,55 @@ const CAPABILITY_TILES = [
   { label: "SQL and data", detail: "SQL and MongoDB", icon: Database },
   { label: "Android", detail: "Google Play apps", icon: DeviceMobile },
 ];
+
+const STATS = [
+  { target: 15, label: "LinkedIn roles" },
+  { target: 10, label: "GitHub repos" },
+  { target: 64, label: "Certifications" },
+];
+
+function AnimatedCounter({ target, label }: { target: number; label: string }) {
+  const [count, setCount] = useState(0);
+  const ref = useRef<HTMLSpanElement>(null);
+  const started = useRef(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const obs = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && !started.current) {
+          started.current = true;
+          const duration = 1200;
+          const steps = 40;
+          const stepVal = target / steps;
+          let current = 0;
+          const interval = setInterval(() => {
+            current += stepVal;
+            if (current >= target) {
+              setCount(target);
+              clearInterval(interval);
+            } else {
+              setCount(Math.floor(current));
+            }
+          }, duration / steps);
+        }
+      },
+      { threshold: 0.5 },
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, [target]);
+
+  return (
+    <div className="flex flex-col items-center gap-0.5">
+      <span ref={ref} className="font-mono title-2 text-white tabular-nums">
+        {count}+
+      </span>
+      <span className="caption-4 text-[#9B9B9B]">{label}</span>
+    </div>
+  );
+}
 
 export default function Banner(): React.JSX.Element {
   const reticleRef = useRef<HTMLDivElement>(null);
@@ -48,7 +98,7 @@ export default function Banner(): React.JSX.Element {
       onPointerLeave={handlePointerLeave}
       className="relative overflow-hidden pt-24 pb-16 md:pb-24 px-4 md:px-6 bg-transparent"
     >
-      {/* Celestial Orbital Overlay over Global Space Canvas */}
+      {/* Celestial Orbital Overlay */}
       <div
         aria-hidden="true"
         className="pointer-events-none select-none absolute inset-0 z-0 overflow-hidden"
@@ -58,29 +108,9 @@ export default function Banner(): React.JSX.Element {
           fill="none"
           className="animate-orbit-slow absolute right-[-240px] top-[-160px] w-[720px] h-[720px] opacity-65"
         >
-          <circle
-            cx="450"
-            cy="450"
-            r="220"
-            stroke="#272727"
-            strokeWidth="1"
-            strokeDasharray="6 10"
-          />
-          <circle
-            cx="450"
-            cy="450"
-            r="310"
-            stroke="#313131"
-            strokeWidth="1"
-            strokeDasharray="2 12"
-          />
-          <circle
-            cx="450"
-            cy="450"
-            r="410"
-            stroke="#272727"
-            strokeWidth="1"
-          />
+          <circle cx="450" cy="450" r="220" stroke="#272727" strokeWidth="1" strokeDasharray="6 10" />
+          <circle cx="450" cy="450" r="310" stroke="#313131" strokeWidth="1" strokeDasharray="2 12" />
+          <circle cx="450" cy="450" r="410" stroke="#272727" strokeWidth="1" />
           <circle cx="670" cy="450" r="4" fill="#FFFFFF" />
           <circle cx="140" cy="450" r="3" fill="#9B9B9B" />
           <circle cx="450" cy="40" r="2.5" fill="#9B9B9B" />
@@ -91,22 +121,8 @@ export default function Banner(): React.JSX.Element {
           fill="none"
           className="animate-orbit-reverse absolute left-[-240px] bottom-[-220px] w-[540px] h-[540px] opacity-50"
         >
-          <circle
-            cx="320"
-            cy="320"
-            r="210"
-            stroke="#272727"
-            strokeWidth="1"
-            strokeDasharray="4 12"
-          />
-          <circle
-            cx="320"
-            cy="320"
-            r="285"
-            stroke="#1F1F1F"
-            strokeWidth="1"
-            strokeDasharray="8 16"
-          />
+          <circle cx="320" cy="320" r="210" stroke="#272727" strokeWidth="1" strokeDasharray="4 12" />
+          <circle cx="320" cy="320" r="285" stroke="#1F1F1F" strokeWidth="1" strokeDasharray="8 16" />
           <circle cx="530" cy="320" r="3.5" fill="#FFFFFF" />
         </svg>
 
@@ -126,20 +142,15 @@ export default function Banner(): React.JSX.Element {
       {/* Foreground Content */}
       <div className="container mx-auto max-w-5xl pt-8 md:pt-12 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+
+          {/* Left — Text */}
           <div className="lg:col-span-7 flex flex-col gap-6">
             <div
               className="animate-hero-enter w-fit inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#181818]/90 backdrop-blur-sm border border-[#272727]"
               style={{ animationDelay: "0ms" }}
             >
-              <MapPin
-                size={14}
-                weight="regular"
-                className="text-white shrink-0"
-                aria-hidden="true"
-              />
-              <p className="caption-1 text-white">
-                Tallada, Khammam, Telangana, India
-              </p>
+              <MapPin size={14} weight="regular" className="text-white shrink-0" aria-hidden="true" />
+              <p className="caption-1 text-white">Tallada, Khammam, Telangana, India</p>
             </div>
 
             <h1
@@ -181,37 +192,48 @@ export default function Banner(): React.JSX.Element {
               </Link>
             </div>
 
+            {/* Animated counters */}
             <div
-              className="animate-hero-enter flex flex-wrap items-center gap-4 pt-2 caption-2 text-[#9B9B9B]"
+              className="animate-hero-enter flex items-center gap-6 pt-2"
               style={{ animationDelay: "320ms" }}
             >
-              <span className="font-mono text-white">15 LinkedIn roles</span>
-              <span aria-hidden="true">·</span>
-              <span className="font-mono text-white">10 GitHub repositories</span>
-              <span aria-hidden="true">·</span>
-              <span className="font-mono text-white">64 verified credentials</span>
+              {STATS.map((s, i) => (
+                <div key={s.label} className="flex items-center gap-6">
+                  <AnimatedCounter target={s.target} label={s.label} />
+                  {i < STATS.length - 1 && (
+                    <span aria-hidden="true" className="text-[#313131] text-lg select-none">·</span>
+                  )}
+                </div>
+              ))}
             </div>
           </div>
 
-          {/* Interactive Portfolio Visual Card */}
-          <div className="lg:col-span-5">
+          {/* Right — 3D Scene + Profile Card */}
+          <div className="lg:col-span-5 flex flex-col gap-4">
+            {/* Three.js 3D Globe */}
+            <div
+              className="animate-float-card w-full h-[300px] md:h-[340px] rounded-3xl overflow-hidden bg-[#0A0A0A] border border-[#1F1F1F]"
+              aria-hidden="true"
+            >
+              <ThreeSceneWrapper />
+            </div>
+
+            {/* Profile Card */}
             <div className="animate-float-card bg-[#181818]/90 backdrop-blur-md border border-[#272727] rounded-3xl p-2 flex flex-col gap-2">
-              <div className="bg-[#1F1F1F]/90 border border-[#272727] rounded-2xl p-4 flex flex-col items-center gap-4">
-                <div className="w-32 h-32 md:w-36 md:h-36 rounded-lg bg-[#181818] border border-[#272727] p-2 flex items-center justify-center">
+              <div className="bg-[#1F1F1F]/90 border border-[#272727] rounded-2xl p-4 flex flex-row items-center gap-4">
+                <div className="w-14 h-14 shrink-0 rounded-lg bg-[#181818] border border-[#272727] p-1 flex items-center justify-center">
                   <Image
                     src="/assets/me.png"
                     alt="Eshwarachary Thatikonda"
-                    width={160}
-                    height={160}
+                    width={56}
+                    height={56}
                     className="w-full h-full object-contain"
                     priority
                   />
                 </div>
-                <div className="w-full flex flex-col gap-1 text-center">
+                <div className="flex flex-col gap-0.5">
                   <p className="title-3 text-white">Eshwarachary Thatikonda</p>
-                  <p className="caption-2 text-[#9B9B9B]">
-                    Founder and CEO at EHBVS Solutions
-                  </p>
+                  <p className="caption-2 text-[#9B9B9B]">Founder and CEO at EHBVS Solutions</p>
                 </div>
               </div>
 
@@ -221,22 +243,13 @@ export default function Banner(): React.JSX.Element {
                   return (
                     <div
                       key={tile.label}
-                      className="bg-[#1F1F1F]/90 border border-[#272727] rounded-2xl p-3 flex flex-col gap-1"
+                      className="bg-[#1F1F1F]/90 border border-[#272727] rounded-2xl p-3 flex flex-col gap-1 hover:border-[#313131] transition-colors duration-200"
                     >
                       <div className="flex items-center gap-2">
-                        <Icon
-                          size={16}
-                          weight="regular"
-                          className="text-white shrink-0"
-                          aria-hidden="true"
-                        />
-                        <span className="caption-3 text-white truncate">
-                          {tile.label}
-                        </span>
+                        <Icon size={16} weight="regular" className="text-white shrink-0" aria-hidden="true" />
+                        <span className="caption-3 text-white truncate">{tile.label}</span>
                       </div>
-                      <span className="caption-5 text-[#9B9B9B] truncate">
-                        {tile.detail}
-                      </span>
+                      <span className="caption-5 text-[#9B9B9B] truncate">{tile.detail}</span>
                     </div>
                   );
                 })}

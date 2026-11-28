@@ -11,6 +11,7 @@ import Certifications from "./components/Certifications";
 import Education from "./components/Education";
 import FAQ from "./components/FAQ";
 import Footer from "./components/Footer";
+import AiChat from "./components/AiChat";
 
 export default function Home(): React.JSX.Element {
   return (
@@ -38,6 +39,7 @@ export default function Home(): React.JSX.Element {
       <div className="relative z-10">
         <Footer />
       </div>
+      <AiChat />
     </div>
   );
 }

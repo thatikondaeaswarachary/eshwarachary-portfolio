@@ -10,6 +10,7 @@ const poppins = Poppins({
   subsets: ["latin"],
   variable: "--font-poppins",
   display: "swap",
+  preload: false,
 });
 
 const geistMono = Geist_Mono({
@@ -17,6 +18,7 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
   variable: "--font-geist-mono",
   display: "swap",
+  preload: false,
 });
 
 const siteUrl = getSiteUrl();
