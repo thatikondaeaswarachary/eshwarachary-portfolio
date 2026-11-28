@@ -177,33 +177,33 @@ const additionalExperience: ExperienceItem[] = [
 
 export default function Experience(): React.JSX.Element {
   return (
-    <section id="experience" className="py-20 px-6">
+    <section id="experience" className="py-14 sm:py-20 px-4 sm:px-6">
       <div className="container mx-auto max-w-6xl">
-        <h2 className="text-4xl lg:text-5xl font-bold text-white mb-12 text-center">
+        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-8 sm:mb-12 text-center">
           Work Experience
         </h2>
 
         {/* Featured Roles */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 mb-10 sm:mb-12">
           {featuredExperience.map((item) => (
             <div
               key={item.id}
-              className="bg-gradient-to-r from-slate-950 via-purple-950 to-slate-950 backdrop-blur-sm rounded-xl p-6 border-t-3 border-purple-700 hover:shadow-2xl hover:shadow-purple-900 flex flex-col sm:flex-row items-start sm:items-center gap-5 transition-shadow"
+              className="min-w-0 bg-gradient-to-r from-slate-950 via-purple-950 to-slate-950 backdrop-blur-sm rounded-xl p-4 sm:p-6 border-t-3 border-purple-700 hover:shadow-2xl hover:shadow-purple-900 flex flex-row items-start sm:items-center gap-4 sm:gap-5 transition-shadow"
             >
               {item.icon && (
-                <div className="shrink-0">
+                <div className="shrink-0 w-16 h-16 sm:w-24 sm:h-24 lg:w-28 lg:h-28 flex items-center justify-center">
                   <Image
                     src={item.icon}
                     alt={item.company}
                     width={120}
                     height={120}
-                    className="object-contain"
+                    className="w-full h-full object-contain"
                   />
                 </div>
               )}
-              <div className="flex-1">
+              <div className="flex-1 min-w-0">
                 <div className="flex flex-wrap items-center gap-2 mb-1">
-                  <p className="text-xs uppercase tracking-wider text-purple-300 font-medium">
+                  <p className="text-[11px] sm:text-xs uppercase tracking-wider text-purple-300 font-medium">
                     {item.period}
                   </p>
                   {item.employmentType && (
@@ -212,15 +212,17 @@ export default function Experience(): React.JSX.Element {
                     </span>
                   )}
                 </div>
-                <h3 className="text-xl font-semibold text-white">
+                <h3 className="text-lg sm:text-xl font-semibold text-white break-words">
                   {item.role}
                 </h3>
-                <p className="text-purple-400 font-medium text-sm mb-2">
+                <p className="text-purple-400 font-medium text-xs sm:text-sm mb-2 break-words">
                   {item.company}
                   {item.location ? ` · ${item.location}` : ""}
                 </p>
                 {item.description && (
-                  <p className="text-white/75 text-sm">{item.description}</p>
+                  <p className="text-white/75 text-xs sm:text-sm leading-relaxed">
+                    {item.description}
+                  </p>
                 )}
                 <SkillBadges skills={item.skills} />
               </div>
@@ -229,16 +231,16 @@ export default function Experience(): React.JSX.Element {
         </div>
 
         {/* Additional Experience & Internships */}
-        <h3 className="text-2xl font-semibold text-white mb-6 text-center">
+        <h3 className="text-xl sm:text-2xl font-semibold text-white mb-6 text-center">
           Additional Roles &amp; Internships
         </h3>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
           {additionalExperience.map((item) => (
             <div
               key={item.id}
-              className="bg-white/5 hover:bg-white/[0.08] backdrop-blur-sm rounded-xl p-5 border border-white/10 hover:border-purple-500/40 transition-colors flex flex-col justify-between"
+              className="min-w-0 bg-white/5 hover:bg-white/[0.08] backdrop-blur-sm rounded-xl p-4 sm:p-5 border border-white/10 hover:border-purple-500/40 transition-colors flex flex-col justify-between"
             >
-              <div>
+              <div className="min-w-0">
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
                   <p className="text-xs text-purple-300 font-medium">
                     {item.period}
@@ -249,19 +251,19 @@ export default function Experience(): React.JSX.Element {
                     </span>
                   )}
                 </div>
-                <h4 className="text-lg font-semibold text-white">
+                <h4 className="text-base sm:text-lg font-semibold text-white break-words">
                   {item.role}
                 </h4>
-                <p className="text-purple-400 text-sm font-medium mt-0.5">
+                <p className="text-purple-400 text-sm font-medium mt-0.5 break-words">
                   {item.company}
                 </p>
                 {item.description && (
-                  <p className="text-white/75 text-sm mt-2 leading-relaxed">
+                  <p className="text-white/75 text-xs sm:text-sm mt-2 leading-relaxed">
                     {item.description}
                   </p>
                 )}
                 {item.credential && (
-                  <p className="text-xs text-emerald-300/90 mt-2 font-medium">
+                  <p className="text-xs text-emerald-300/90 mt-2 font-medium break-words">
                     ✓ {item.credential}
                   </p>
                 )}

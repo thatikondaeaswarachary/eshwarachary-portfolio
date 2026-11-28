@@ -62,46 +62,46 @@ const SOCIAL_LINKS: SocialLink[] = [
 
 export default function Footer(): React.JSX.Element {
   return (
-    <footer id="contact" className="py-14 px-6 border-t border-white/10">
+    <footer id="contact" className="py-12 sm:py-14 px-4 sm:px-6 border-t border-white/10">
       <div className="container mx-auto max-w-6xl">
-        <div className="text-center mb-10">
-          <h2 className="text-4xl lg:text-5xl font-bold text-white mb-4">
+        <div className="text-center mb-8 sm:mb-10">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-3 sm:mb-4">
             Contact
           </h2>
-          <p className="text-md text-white/80 max-w-2xl mx-auto mb-8">
+          <p className="text-sm sm:text-base text-white/80 max-w-2xl mx-auto mb-6 sm:mb-8">
             Founder of EHBVS Solutions · Ready to take on new challenges in
             full stack development, AI/ML, SQL, and 4.0 technologies.
           </p>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-4xl mx-auto text-left">
-            <div className="bg-white/5 rounded-xl p-5 border border-white/10">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 max-w-4xl mx-auto text-left">
+            <div className="min-w-0 bg-white/5 rounded-xl p-4 sm:p-5 border border-white/10">
               <p className="text-xs uppercase tracking-wider text-purple-300 font-medium mb-1">
                 Address
               </p>
-              <p className="text-white/90 text-sm">
+              <p className="text-white/90 text-xs sm:text-sm">
                 1-22/1, Kalakodima, Tallada, Khammam, Telangana, India
               </p>
             </div>
 
-            <div className="bg-white/5 rounded-xl p-5 border border-white/10">
+            <div className="min-w-0 bg-white/5 rounded-xl p-4 sm:p-5 border border-white/10">
               <p className="text-xs uppercase tracking-wider text-purple-300 font-medium mb-1">
                 Mobile
               </p>
               <a
                 href="tel:9494067204"
-                className="text-purple-300 hover:text-purple-200 text-sm font-medium transition-colors"
+                className="text-purple-300 hover:text-purple-200 text-xs sm:text-sm font-medium transition-colors"
               >
                 9494067204
               </a>
             </div>
 
-            <div className="bg-white/5 rounded-xl p-5 border border-white/10">
+            <div className="min-w-0 bg-white/5 rounded-xl p-4 sm:p-5 border border-white/10">
               <p className="text-xs uppercase tracking-wider text-purple-300 font-medium mb-1">
                 Email
               </p>
               <a
                 href="mailto:thatikondaeshwarachary@gmail.com"
-                className="text-purple-300 hover:text-purple-200 text-sm font-medium break-all transition-colors"
+                className="text-purple-300 hover:text-purple-200 text-xs sm:text-sm font-medium [overflow-wrap:anywhere] transition-colors"
               >
                 thatikondaeshwarachary@gmail.com
               </a>
@@ -110,14 +110,14 @@ export default function Footer(): React.JSX.Element {
         </div>
 
         {/* Social Links */}
-        <div className="flex flex-wrap items-center justify-center gap-3 mt-8">
+        <div className="grid grid-cols-1 sm:flex sm:flex-wrap sm:items-center sm:justify-center gap-2.5 sm:gap-3 mt-8">
           {SOCIAL_LINKS.map((item) => (
             <Link
               key={item.name}
               href={item.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-purple-500/30 hover:border-purple-500/50 transition-all text-white text-xs sm:text-sm font-medium max-w-full"
+              className="min-w-0 inline-flex items-center justify-center sm:justify-start gap-2.5 px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-purple-500/30 hover:border-purple-500/50 transition-all text-white text-xs sm:text-sm font-medium max-w-full"
               aria-label={`${item.name} Profile`}
             >
               {item.icon}
@@ -126,8 +126,8 @@ export default function Footer(): React.JSX.Element {
           ))}
         </div>
 
-        <div className="text-center mt-10 pt-8 border-t border-white/10">
-          <p className="text-white/60 text-sm">
+        <div className="text-center mt-8 sm:mt-10 pt-6 sm:pt-8 border-t border-white/10">
+          <p className="text-white/60 text-xs sm:text-sm">
             © {new Date().getFullYear()} Eshwarachary Thatikonda. All rights
             reserved.
           </p>

@@ -611,7 +611,7 @@ const CERTIFICATIONS: Certification[] = [
   },
 ];
 
-const INITIAL_ALL_LIMIT = 12;
+const INITIAL_ALL_LIMIT = 6;
 
 export default function Certifications(): React.JSX.Element {
   const [selectedCategory, setSelectedCategory] = useState<CertCategory>("All");
@@ -645,19 +645,19 @@ export default function Certifications(): React.JSX.Element {
       : filteredCerts;
 
   return (
-    <section id="certifications" className="py-20 px-6">
+    <section id="certifications" className="py-14 sm:py-20 px-4 sm:px-6">
       <div className="container mx-auto max-w-6xl">
-        <div className="text-center mb-10">
-          <p className="text-purple-400 text-sm uppercase tracking-widest font-medium mb-2">
+        <div className="text-center mb-8 sm:mb-10">
+          <p className="text-purple-400 text-xs sm:text-sm uppercase tracking-widest font-medium mb-2">
             Achievements &amp; Credentials ({CERTIFICATIONS.length})
           </p>
-          <h2 className="text-4xl lg:text-5xl font-bold text-white">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white">
             Licenses &amp; Certifications
           </h2>
         </div>
 
         {/* Category Filter Tabs */}
-        <div className="flex flex-wrap justify-center gap-2.5 mb-10">
+        <div className="flex flex-wrap justify-center gap-2 mb-8 sm:mb-10">
           {CATEGORIES.map((category) => {
             const isActive = selectedCategory === category;
             return (
@@ -668,7 +668,7 @@ export default function Certifications(): React.JSX.Element {
                   setSelectedCategory(category);
                   setShowAllInAllTab(false);
                 }}
-                className={`px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all cursor-pointer border ${
+                className={`px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-xs sm:text-sm font-medium transition-all cursor-pointer border ${
                   isActive
                     ? "bg-purple-600 border-purple-400 text-white shadow-lg shadow-purple-900/50"
                     : "bg-white/5 border-white/10 text-white/80 hover:bg-white/10 hover:border-purple-500/40"
@@ -681,28 +681,28 @@ export default function Certifications(): React.JSX.Element {
         </div>
 
         {/* Certification Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
           {displayedCerts.map((cert) => (
             <div
               key={cert.id}
-              className="bg-gradient-to-br from-white/5 to-white/10 backdrop-blur-md rounded-2xl p-5 border border-white/10 hover:border-purple-500/40 shadow-lg transition-colors flex flex-col justify-between"
+              className="min-w-0 bg-gradient-to-br from-white/5 to-white/10 backdrop-blur-md rounded-2xl p-4 sm:p-5 border border-white/10 hover:border-purple-500/40 shadow-lg transition-colors flex flex-col justify-between"
             >
-              <div>
-                <div className="flex items-center justify-between gap-2 mb-3">
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5 sm:mb-3">
                   <span className="text-xs font-semibold uppercase tracking-wider text-purple-300">
                     {cert.issuer}
                   </span>
                   {cert.issued && (
-                    <span className="text-[11px] text-white/60 text-right">
+                    <span className="text-[11px] text-white/60">
                       {cert.issued}
                     </span>
                   )}
                 </div>
-                <h3 className="text-base font-semibold text-white leading-snug">
+                <h3 className="text-sm sm:text-base font-semibold text-white leading-snug break-words">
                   {cert.title}
                 </h3>
                 {cert.credentialId && (
-                  <p className="text-xs text-white/60 mt-2 break-all">
+                  <p className="text-xs text-white/60 mt-2 [overflow-wrap:anywhere]">
                     Credential ID: {cert.credentialId}
                   </p>
                 )}
@@ -727,11 +727,11 @@ export default function Certifications(): React.JSX.Element {
         </div>
 
         {selectedCategory === "All" && filteredCerts.length > INITIAL_ALL_LIMIT && (
-          <div className="text-center mt-10">
+          <div className="text-center mt-8 sm:mt-10">
             <button
               type="button"
               onClick={() => setShowAllInAllTab((prev) => !prev)}
-              className="px-6 py-2.5 rounded-full bg-purple-950/80 hover:bg-purple-800/80 border border-purple-500/40 text-purple-200 text-sm font-medium transition-colors cursor-pointer"
+              className="px-5 py-2.5 sm:px-6 rounded-full bg-purple-950/80 hover:bg-purple-800/80 border border-purple-500/40 text-purple-200 text-xs sm:text-sm font-medium transition-colors cursor-pointer"
             >
               {showAllInAllTab
                 ? "Show fewer certifications"

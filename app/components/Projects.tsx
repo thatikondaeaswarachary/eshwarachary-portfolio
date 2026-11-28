@@ -142,20 +142,20 @@ export default function Projects(): React.JSX.Element {
   const otherRepos = REPOSITORIES.filter((r) => !r.featured);
 
   return (
-    <section id="projects" className="py-20 px-6">
+    <section id="projects" className="py-14 sm:py-20 px-4 sm:px-6">
       <div className="container mx-auto max-w-6xl">
-        <div className="text-center mb-12">
-          <p className="text-purple-400 text-sm uppercase tracking-widest font-medium mb-2">
+        <div className="text-center mb-10 sm:mb-12">
+          <p className="text-purple-400 text-xs sm:text-sm uppercase tracking-widest font-medium mb-2">
             Open Source &amp; GitHub ({REPOSITORIES.length} Repositories)
           </p>
-          <h2 className="text-4xl lg:text-5xl font-bold text-white mb-4">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-3 sm:mb-4">
             Featured Projects
           </h2>
           <a
             href="https://github.com/thatikondaeaswarachary"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-sm text-purple-300 hover:text-purple-200 transition-colors"
+            className="inline-flex items-center gap-2 text-xs sm:text-sm text-purple-300 hover:text-purple-200 transition-colors"
           >
             <span>github.com/thatikondaeaswarachary</span>
             <span aria-hidden="true">↗</span>
@@ -163,13 +163,13 @@ export default function Projects(): React.JSX.Element {
         </div>
 
         {/* Featured Repositories */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 mb-10">
           {featuredRepos.map((repo) => (
             <div
               key={repo.id}
-              className="bg-gradient-to-br from-slate-950 via-purple-950/70 to-slate-950 backdrop-blur-md rounded-2xl p-6 border border-purple-500/30 hover:border-purple-400/60 shadow-xl transition-colors flex flex-col justify-between"
+              className="min-w-0 bg-gradient-to-br from-slate-950 via-purple-950/70 to-slate-950 backdrop-blur-md rounded-2xl p-4 sm:p-6 border border-purple-500/30 hover:border-purple-400/60 shadow-xl transition-colors flex flex-col justify-between"
             >
-              <div>
+              <div className="min-w-0">
                 <div className="flex items-start justify-between gap-3 mb-2">
                   <span className="px-2.5 py-0.5 rounded-full bg-purple-600/20 border border-purple-500/30 text-purple-300 text-xs font-medium">
                     Public Repository
@@ -183,7 +183,7 @@ export default function Projects(): React.JSX.Element {
                     GitHub ↗
                   </a>
                 </div>
-                <h3 className="text-xl font-semibold text-white break-words mt-2">
+                <h3 className="text-lg sm:text-xl font-semibold text-white [overflow-wrap:anywhere] mt-2">
                   <a
                     href={repo.url}
                     target="_blank"
@@ -194,7 +194,7 @@ export default function Projects(): React.JSX.Element {
                   </a>
                 </h3>
                 {repo.description && (
-                  <p className="text-white/80 text-sm mt-3 leading-relaxed">
+                  <p className="text-white/80 text-xs sm:text-sm mt-3 leading-relaxed">
                     {repo.description}
                   </p>
                 )}
@@ -205,16 +205,16 @@ export default function Projects(): React.JSX.Element {
         </div>
 
         {/* Additional Repositories */}
-        <h3 className="text-2xl font-semibold text-white mb-6 text-center">
+        <h3 className="text-xl sm:text-2xl font-semibold text-white mb-6 text-center">
           More Repositories
         </h3>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
           {otherRepos.map((repo) => (
             <div
               key={repo.id}
-              className="bg-white/5 hover:bg-white/[0.08] backdrop-blur-sm rounded-xl p-5 border border-white/10 hover:border-purple-500/40 transition-colors flex flex-col justify-between"
+              className="min-w-0 bg-white/5 hover:bg-white/[0.08] backdrop-blur-sm rounded-xl p-4 sm:p-5 border border-white/10 hover:border-purple-500/40 transition-colors flex flex-col justify-between"
             >
-              <div>
+              <div className="min-w-0">
                 <div className="flex items-center justify-between gap-2 mb-2">
                   <span className="text-[11px] uppercase tracking-wider text-white/60">
                     Public
@@ -223,12 +223,12 @@ export default function Projects(): React.JSX.Element {
                     href={repo.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-xs font-medium text-purple-300 hover:text-purple-200 transition-colors"
+                    className="text-xs font-medium text-purple-300 hover:text-purple-200 transition-colors shrink-0"
                   >
                     Code ↗
                   </a>
                 </div>
-                <h4 className="text-base font-semibold text-white break-words">
+                <h4 className="text-base font-semibold text-white [overflow-wrap:anywhere]">
                   <a
                     href={repo.url}
                     target="_blank"
