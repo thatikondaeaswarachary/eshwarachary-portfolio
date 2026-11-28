@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const NAV_LINKS = [
   { href: "#home", label: "Home" },
@@ -16,9 +16,20 @@ const NAV_LINKS = [
 export default function Header(): React.JSX.Element {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMobileMenuOpen(false);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [mobileMenuOpen]);
+
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-[#110720]/85 backdrop-blur-md border-b border-white/10">
-      <nav className="px-4 sm:px-6 py-3 sm:py-4">
+      <nav aria-label="Primary navigation" className="px-4 sm:px-6 py-3 sm:py-4">
         <div className="container mx-auto max-w-6xl flex items-center justify-between gap-4">
           <Link
             href="/"
@@ -52,13 +63,14 @@ export default function Header(): React.JSX.Element {
             className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-white transition-colors cursor-pointer"
             aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-navigation"
           >
             {mobileMenuOpen ? (
-              <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
               </svg>
             ) : (
-              <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
               </svg>
             )}
@@ -67,7 +79,10 @@ export default function Header(): React.JSX.Element {
 
         {/* Mobile Drawer */}
         {mobileMenuOpen && (
-          <ul className="md:hidden mt-3 pt-3 pb-1 border-t border-white/10 grid grid-cols-2 gap-2 list-none m-0 px-0">
+          <ul
+            id="mobile-navigation"
+            className="md:hidden mt-3 pt-3 pb-1 border-t border-white/10 grid grid-cols-2 gap-2 list-none m-0 px-0"
+          >
             {NAV_LINKS.map((item) => (
               <li key={item.href} className="m-0 p-0">
                 <Link

@@ -11,13 +11,20 @@ const CORE_AREAS = [
 
 export default function About(): React.JSX.Element {
   return (
-    <section id="about" className="py-14 sm:py-20 px-4 sm:px-6">
+    <section
+      id="about"
+      aria-labelledby="skills-heading"
+      className="py-14 sm:py-20 px-4 sm:px-6"
+    >
       <div className="container mx-auto max-w-6xl">
         <div className="text-center mb-10 sm:mb-12">
-          <p className="text-xl sm:text-2xl lg:text-3xl max-w-4xl mx-auto text-white leading-snug">
+          <h2
+            id="skills-heading"
+            className="text-2xl sm:text-3xl lg:text-4xl font-semibold max-w-4xl mx-auto text-white leading-snug"
+          >
             Focused on building impactful solutions with{" "}
             <span className="text-purple-400">AI/ML &amp; Full Stack 4.0</span>
-          </p>
+          </h2>
           <p className="text-xs sm:text-sm text-white/75 mt-2 max-w-2xl mx-auto">
             Driven by coding challenges, hands-on IRC 4.0 projects, and
             continuous innovation

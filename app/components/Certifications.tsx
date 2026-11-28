@@ -645,25 +645,37 @@ export default function Certifications(): React.JSX.Element {
       : filteredCerts;
 
   return (
-    <section id="certifications" className="py-14 sm:py-20 px-4 sm:px-6">
+    <section
+      id="certifications"
+      aria-labelledby="certifications-heading"
+      className="py-14 sm:py-20 px-4 sm:px-6"
+    >
       <div className="container mx-auto max-w-6xl">
         <div className="text-center mb-8 sm:mb-10">
           <p className="text-purple-400 text-xs sm:text-sm uppercase tracking-widest font-medium mb-2">
             Achievements &amp; Credentials ({CERTIFICATIONS.length})
           </p>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white">
+          <h2
+            id="certifications-heading"
+            className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white"
+          >
             Licenses &amp; Certifications
           </h2>
         </div>
 
         {/* Category Filter Tabs */}
-        <div className="flex flex-wrap justify-center gap-2 mb-8 sm:mb-10">
+        <div
+          role="group"
+          aria-label="Filter certifications by category"
+          className="flex flex-wrap justify-center gap-2 mb-8 sm:mb-10"
+        >
           {CATEGORIES.map((category) => {
             const isActive = selectedCategory === category;
             return (
               <button
                 key={category}
                 type="button"
+                aria-pressed={isActive}
                 onClick={() => {
                   setSelectedCategory(category);
                   setShowAllInAllTab(false);

@@ -50,13 +50,20 @@ const EDUCATION_LIST: EducationEntry[] = [
 
 export default function Education(): React.JSX.Element {
   return (
-    <section id="education" className="py-14 sm:py-20 px-4 sm:px-6">
+    <section
+      id="education"
+      aria-labelledby="education-heading"
+      className="py-14 sm:py-20 px-4 sm:px-6"
+    >
       <div className="container mx-auto max-w-6xl">
         <div className="text-center mb-10 sm:mb-12">
           <p className="text-purple-400 text-xs sm:text-sm uppercase tracking-widest font-medium mb-2">
             Academic Background
           </p>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white">
+          <h2
+            id="education-heading"
+            className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white"
+          >
             Education
           </h2>
         </div>

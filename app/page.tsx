@@ -9,15 +9,23 @@ import Footer from "./components/Footer";
 
 export default function Home(): React.JSX.Element {
   return (
-    <main className="min-h-screen bg-[#110720] text-white overflow-x-clip">
+    <div className="min-h-screen bg-[#110720] text-white overflow-x-clip">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-purple-600 focus:text-white focus:text-sm focus:font-medium"
+      >
+        Skip to main content
+      </a>
       <Header />
-      <Banner />
-      <Experience />
-      <Projects />
-      <About />
-      <Certifications />
-      <Education />
+      <main id="main-content" tabIndex={-1} className="outline-none">
+        <Banner />
+        <Experience />
+        <Projects />
+        <About />
+        <Certifications />
+        <Education />
+      </main>
       <Footer />
-    </main>
+    </div>
   );
 }

@@ -62,10 +62,17 @@ const SOCIAL_LINKS: SocialLink[] = [
 
 export default function Footer(): React.JSX.Element {
   return (
-    <footer id="contact" className="py-12 sm:py-14 px-4 sm:px-6 border-t border-white/10">
+    <footer
+      id="contact"
+      aria-labelledby="contact-heading"
+      className="py-12 sm:py-14 px-4 sm:px-6 border-t border-white/10"
+    >
       <div className="container mx-auto max-w-6xl">
         <div className="text-center mb-8 sm:mb-10">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-3 sm:mb-4">
+          <h2
+            id="contact-heading"
+            className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-3 sm:mb-4"
+          >
             Contact
           </h2>
           <p className="text-sm sm:text-base text-white/80 max-w-2xl mx-auto mb-6 sm:mb-8">

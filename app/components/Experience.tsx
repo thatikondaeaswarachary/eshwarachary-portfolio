@@ -177,9 +177,16 @@ const additionalExperience: ExperienceItem[] = [
 
 export default function Experience(): React.JSX.Element {
   return (
-    <section id="experience" className="py-14 sm:py-20 px-4 sm:px-6">
+    <section
+      id="experience"
+      aria-labelledby="experience-heading"
+      className="py-14 sm:py-20 px-4 sm:px-6"
+    >
       <div className="container mx-auto max-w-6xl">
-        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-8 sm:mb-12 text-center">
+        <h2
+          id="experience-heading"
+          className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-8 sm:mb-12 text-center"
+        >
           Work Experience
         </h2>
 

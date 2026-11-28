@@ -15,7 +15,7 @@ const TOP_SKILLS = ["SQL", "Founder", "Machine Learning"];
 
 export default function Banner(): React.JSX.Element {
   const [currentTextIndex, setCurrentTextIndex] = useState(0);
-  const [displayedText, setDisplayedText] = useState("");
+  const [displayedText, setDisplayedText] = useState(ROLES[0]);
   const [isDeleting, setIsDeleting] = useState(false);
 
   useEffect(() => {
@@ -51,6 +51,7 @@ export default function Banner(): React.JSX.Element {
   return (
     <section
       id="home"
+      aria-labelledby="hero-heading"
       className="min-h-[calc(100vh-2rem)] flex items-center justify-center pt-24 sm:pt-28 pb-12 sm:pb-16 px-4 sm:px-6"
     >
       <div className="container mx-auto max-w-6xl">
@@ -70,10 +71,11 @@ export default function Banner(): React.JSX.Element {
             <div className="relative w-48 sm:w-60 md:w-64 lg:w-[290px]">
               <Image
                 src="/assets/me-glow.png"
-                alt="Eshwarachary Thatikonda glow backdrop"
+                alt=""
+                aria-hidden="true"
                 width={300}
                 height={300}
-                className="w-full h-auto"
+                className="relative z-0 w-full h-auto pointer-events-none select-none"
                 priority
               />
               <Image
@@ -81,7 +83,7 @@ export default function Banner(): React.JSX.Element {
                 alt="Eshwarachary Thatikonda - Founder of EHBVS Solutions"
                 width={300}
                 height={300}
-                className="w-full h-auto absolute inset-0"
+                className="w-full h-auto absolute inset-0 z-10"
                 priority
               />
             </div>
@@ -93,13 +95,14 @@ export default function Banner(): React.JSX.Element {
             <div className="hidden lg:inline-block relative">
               <Image
                 src="/assets/arrow.png"
-                alt="Arrow pointer"
+                alt=""
+                aria-hidden="true"
                 width={90}
                 height={90}
-                className="absolute pointer-events-none select-none"
+                className="absolute z-0 pointer-events-none select-none"
                 style={{ left: "-95px", top: "-45px", width: "auto", height: "auto" }}
               />
-              <div className="relative bottom-6">
+              <div className="relative z-10 bottom-6">
                 <p className="text-white text-lg">
                   Hello! I Am{" "}
                   <span className="text-purple-400 font-medium">
@@ -113,18 +116,22 @@ export default function Banner(): React.JSX.Element {
               <p className="text-base sm:text-xl lg:text-2xl text-purple-300 font-medium mb-2">
                 Founder of EHBVS SOLUTIONS
               </p>
-              <h1 className="text-3xl sm:text-5xl lg:text-7xl tracking-tight font-semibold text-white leading-tight">
+              <h1
+                id="hero-heading"
+                className="text-3xl sm:text-5xl lg:text-7xl tracking-tight font-semibold text-white leading-tight"
+              >
                 Building with
                 <br /> 4.0{" "}
                 <span className="relative inline-block">
                   <Image
                     src="/assets/circle.png"
-                    alt="Circle accent"
+                    alt=""
+                    aria-hidden="true"
                     width={220}
                     height={220}
-                    className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[108%] h-auto pointer-events-none select-none"
+                    className="absolute z-0 left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[108%] h-auto pointer-events-none select-none"
                   />
-                  <span className="relative bg-gradient-to-r from-violet-500 via-purple-300 to-violet-500 bg-clip-text text-transparent">
+                  <span className="relative z-10 bg-gradient-to-r from-violet-500 via-purple-300 to-violet-500 bg-clip-text text-transparent">
                     technology
                   </span>
                 </span>

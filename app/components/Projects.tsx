@@ -142,13 +142,20 @@ export default function Projects(): React.JSX.Element {
   const otherRepos = REPOSITORIES.filter((r) => !r.featured);
 
   return (
-    <section id="projects" className="py-14 sm:py-20 px-4 sm:px-6">
+    <section
+      id="projects"
+      aria-labelledby="projects-heading"
+      className="py-14 sm:py-20 px-4 sm:px-6"
+    >
       <div className="container mx-auto max-w-6xl">
         <div className="text-center mb-10 sm:mb-12">
           <p className="text-purple-400 text-xs sm:text-sm uppercase tracking-widest font-medium mb-2">
             Open Source &amp; GitHub ({REPOSITORIES.length} Repositories)
           </p>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-3 sm:mb-4">
+          <h2
+            id="projects-heading"
+            className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-3 sm:mb-4"
+          >
             Featured Projects
           </h2>
           <a
