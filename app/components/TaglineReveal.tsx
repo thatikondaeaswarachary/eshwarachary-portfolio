@@ -92,7 +92,7 @@ export default function TaglineReveal(): React.JSX.Element {
     <section
       ref={sectionRef}
       aria-label="Engineering focus statement"
-      className="py-16 md:py-24 px-4 md:px-6 bg-[#131209]"
+      className="py-16 md:py-24 px-4 md:px-6 bg-[#131209]/80 backdrop-blur-sm"
     >
       <div className="container mx-auto max-w-5xl">
         <p className="caption-1 text-[#9B9B9B] mb-6">Engineering direction</p>

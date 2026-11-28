@@ -168,7 +168,7 @@ export default function Experience(): React.JSX.Element {
     <section
       id="experience"
       aria-labelledby="experience-heading"
-      className="py-16 md:py-24 px-4 md:px-6 bg-[#000000]"
+      className="py-16 md:py-24 px-4 md:px-6 bg-transparent"
     >
       <div className="container mx-auto max-w-5xl">
         <RevealSection>
@@ -183,7 +183,7 @@ export default function Experience(): React.JSX.Element {
             {EXPERIENCES.map((item) => (
               <article
                 key={item.id}
-                className="min-w-0 bg-[#181818] border border-[#272727] rounded-2xl p-6 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6"
+                className="min-w-0 bg-[#181818]/90 backdrop-blur-sm border border-[#272727] rounded-2xl p-6 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6"
               >
                 <div className="md:col-span-3 flex flex-col gap-1">
                   <p className="caption-1 text-white font-mono">{item.period}</p>

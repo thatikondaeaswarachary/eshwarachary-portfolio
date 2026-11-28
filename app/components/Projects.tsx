@@ -128,7 +128,7 @@ export default function Projects(): React.JSX.Element {
     <section
       id="projects"
       aria-labelledby="projects-heading"
-      className="py-16 md:py-24 px-4 md:px-6 bg-[#000000]"
+      className="py-16 md:py-24 px-4 md:px-6 bg-transparent"
     >
       <div className="container mx-auto max-w-5xl">
         <RevealSection>
@@ -143,7 +143,7 @@ export default function Projects(): React.JSX.Element {
               href="https://github.com/thatikondaeaswarachary"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 py-2 px-3 rounded-lg bg-[#181818] hover:bg-[#272727] active:scale-[0.98] border border-[#272727] button-sm text-white shrink-0 transition-[transform,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] w-fit"
+              className="inline-flex items-center gap-2 py-2 px-3 rounded-lg bg-[#181818]/90 backdrop-blur-sm hover:bg-[#272727] active:scale-[0.98] border border-[#272727] button-sm text-white shrink-0 transition-[transform,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] w-fit"
             >
               <span>github.com/thatikondaeaswarachary</span>
               <ArrowUpRight size={14} weight="bold" aria-hidden="true" />
@@ -157,7 +157,7 @@ export default function Projects(): React.JSX.Element {
                 href={repo.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group min-w-0 bg-[#181818] hover:bg-[#1F1F1F] active:scale-[0.98] border border-[#272727] rounded-2xl p-6 transition-[transform,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] flex flex-col justify-between gap-4"
+                className="group min-w-0 bg-[#181818]/90 backdrop-blur-sm hover:bg-[#1F1F1F] active:scale-[0.98] border border-[#272727] rounded-2xl p-6 transition-[transform,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] flex flex-col justify-between gap-4"
               >
                 <div className="min-w-0 flex flex-col gap-3">
                   <div className="flex items-start justify-between gap-3">
@@ -187,7 +187,7 @@ export default function Projects(): React.JSX.Element {
                 href={repo.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group min-w-0 bg-[#181818] hover:bg-[#1F1F1F] active:scale-[0.98] border border-[#272727] rounded-2xl p-4 transition-[transform,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] flex flex-col gap-3"
+                className="group min-w-0 bg-[#181818]/90 backdrop-blur-sm hover:bg-[#1F1F1F] active:scale-[0.98] border border-[#272727] rounded-2xl p-4 transition-[transform,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] flex flex-col gap-3"
               >
                 <div className="flex items-center justify-between gap-3 min-w-0">
                   <span className="title-3 text-white truncate">{repo.name}</span>

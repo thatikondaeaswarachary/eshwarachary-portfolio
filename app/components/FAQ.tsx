@@ -50,7 +50,7 @@ export default function FAQ(): React.JSX.Element {
     <section
       id="faq"
       aria-labelledby="faq-heading"
-      className="py-16 md:py-24 px-4 md:px-6 bg-[#000000]"
+      className="py-16 md:py-24 px-4 md:px-6 bg-transparent"
     >
       <div className="container mx-auto max-w-5xl">
         <RevealSection>
@@ -68,7 +68,7 @@ export default function FAQ(): React.JSX.Element {
               return (
                 <div
                   key={item.id}
-                  className="bg-[#181818] border border-[#272727] rounded-2xl overflow-hidden"
+                  className="bg-[#181818]/90 backdrop-blur-sm border border-[#272727] rounded-2xl overflow-hidden"
                 >
                   <button
                     type="button"

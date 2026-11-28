@@ -7,6 +7,8 @@ import { ArrowRight } from "@phosphor-icons/react/ssr";
 const NAV_LINKS = [
   { href: "#highlights", id: "highlights", label: "Focus" },
   { href: "#process", id: "process", label: "Workflow" },
+  { href: "#benefits", id: "benefits", label: "Benefits" },
+  { href: "#process", id: "process", label: "How it works" },
   { href: "#experience", id: "experience", label: "Experience" },
   { href: "#projects", id: "projects", label: "Repositories" },
   { href: "#certifications", id: "certifications", label: "Certifications" },
@@ -66,7 +68,7 @@ export default function Header(): React.JSX.Element {
       <header className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-fit max-w-[calc(100%-32px)]">
         <nav
           aria-label="Primary navigation"
-          className="flex items-center gap-3 md:gap-6 px-3 py-2 rounded-2xl bg-[#181818]/85 backdrop-blur-md border border-[#272727]"
+          className="flex items-center gap-3 md:gap-6 px-3 py-2 rounded-2xl bg-[#181818]/80 backdrop-blur-md border border-[#272727]"
         >
           <Link
             href="#home"
@@ -82,7 +84,7 @@ export default function Header(): React.JSX.Element {
             </span>
           </Link>
 
-          <ul className="hidden lg:flex items-center gap-4 list-none m-0 p-0">
+          <ul className="hidden md:flex items-center gap-4 list-none m-0 p-0">
             {NAV_LINKS.map((item) => {
               const isCurrent = activeId === item.id;
               return (
@@ -90,11 +92,10 @@ export default function Header(): React.JSX.Element {
                   <Link
                     href={item.href}
                     aria-current={isCurrent ? "location" : undefined}
-                    className={`title-4 whitespace-nowrap transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                      isCurrent
-                        ? "text-white"
-                        : "text-[#9B9B9B] hover:text-white"
-                    }`}
+                    className={`title-4 whitespace-nowrap transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${isCurrent
+                      ? "text-white"
+                      : "text-[#9B9B9B] hover:text-white"
+                      }`}
                   >
                     {item.label}
                   </Link>
@@ -108,6 +109,14 @@ export default function Header(): React.JSX.Element {
             className="hidden lg:inline-flex items-center gap-2 py-2 px-3 rounded-lg bg-[#313131] hover:bg-[#272727] active:scale-[0.98] button-sm text-white whitespace-nowrap transition-[transform,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
           >
             <span>Contact me</span>
+            <ArrowRight size={14} weight="bold" aria-hidden="true" />
+          </Link>
+
+          <Link
+            href="#contact"
+            className="hidden md:inline-flex items-center gap-2 py-2 px-3 rounded-lg bg-[#313131] hover:bg-[#272727] active:scale-[0.98] button-sm text-white whitespace-nowrap transition-[transform,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+          >
+            <span>Start inquiry</span>
             <ArrowRight size={14} weight="bold" aria-hidden="true" />
           </Link>
 
@@ -132,18 +141,16 @@ export default function Header(): React.JSX.Element {
                 y1="5"
                 x2="14"
                 y2="5"
-                className={`origin-center transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                  mobileMenuOpen ? "translate-y-[3px] rotate-45" : ""
-                }`}
+                className={`origin-center transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${mobileMenuOpen ? "translate-y-[3px] rotate-45" : ""
+                  }`}
               />
               <line
                 x1="2"
                 y1="11"
                 x2="14"
                 y2="11"
-                className={`origin-center transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                  mobileMenuOpen ? "-translate-y-[3px] -rotate-45" : ""
-                }`}
+                className={`origin-center transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${mobileMenuOpen ? "-translate-y-[3px] -rotate-45" : ""
+                  }`}
               />
             </svg>
           </button>
@@ -153,11 +160,10 @@ export default function Header(): React.JSX.Element {
       <div
         id="mobile-navigation"
         aria-hidden={!mobileMenuOpen}
-        className={`lg:hidden fixed inset-0 h-dvh z-40 bg-[#000000]/95 backdrop-blur-xl px-6 pt-24 pb-8 flex flex-col justify-between transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-          mobileMenuOpen
-            ? "opacity-100 pointer-events-auto"
-            : "opacity-0 pointer-events-none"
-        }`}
+        className={`md:hidden fixed inset-0 h-dvh z-40 bg-[#000000]/95 backdrop-blur-xl px-6 pt-24 pb-8 flex flex-col justify-between transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${mobileMenuOpen
+          ? "opacity-100 pointer-events-auto"
+          : "opacity-0 pointer-events-none"
+          }`}
       >
         <ul className="flex flex-col gap-4 list-none m-0 p-0">
           {NAV_LINKS.map((item, index) => {
@@ -167,19 +173,17 @@ export default function Header(): React.JSX.Element {
               <li
                 key={item.href}
                 style={{ transitionDelay: mobileMenuOpen ? `${delayMs}ms` : "0ms" }}
-                className={`m-0 p-0 transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-opacity motion-reduce:translate-y-0 motion-reduce:delay-0 ${
-                  mobileMenuOpen
-                    ? "opacity-100 translate-y-0"
-                    : "opacity-0 translate-y-6"
-                }`}
+                className={`m-0 p-0 transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-opacity motion-reduce:translate-y-0 motion-reduce:delay-0 ${mobileMenuOpen
+                  ? "opacity-100 translate-y-0"
+                  : "opacity-0 translate-y-6"
+                  }`}
               >
                 <Link
                   href={item.href}
                   aria-current={isCurrent ? "location" : undefined}
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`block heading-4 py-2 transition-colors duration-300 ${
-                    isCurrent ? "text-white" : "text-[#9B9B9B] hover:text-white"
-                  }`}
+                  className={`block heading-4 py-2 transition-colors duration-300 ${isCurrent ? "text-white" : "text-[#9B9B9B] hover:text-white"
+                    }`}
                 >
                   {item.label}
                 </Link>
@@ -202,6 +206,23 @@ export default function Header(): React.JSX.Element {
             className="w-full inline-flex items-center justify-center gap-2 py-2 px-3 rounded-lg bg-[#313131] hover:bg-[#272727] active:scale-[0.98] button-md text-white transition-[transform,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
           >
             <span>Send a message</span>
+            <ArrowRight size={16} weight="bold" aria-hidden="true" />
+          </Link>
+        </div>
+
+        <div
+          style={{ transitionDelay: mobileMenuOpen ? "360ms" : "0ms" }}
+          className={`transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-opacity motion-reduce:translate-y-0 motion-reduce:delay-0 ${mobileMenuOpen
+            ? "opacity-100 translate-y-0"
+            : "opacity-0 translate-y-6"
+            }`}
+        >
+          <Link
+            href="#contact"
+            onClick={() => setMobileMenuOpen(false)}
+            className="w-full inline-flex items-center justify-center gap-2 py-2 px-3 rounded-lg bg-[#313131] hover:bg-[#272727] active:scale-[0.98] button-md text-white transition-[transform,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+          >
+            <span>Start project inquiry</span>
             <ArrowRight size={16} weight="bold" aria-hidden="true" />
           </Link>
         </div>

@@ -103,7 +103,7 @@ export default function Footer(): React.JSX.Element {
     <footer
       id="contact"
       aria-labelledby="contact-heading"
-      className="py-16 md:py-24 px-4 md:px-6 bg-[#181818]"
+      className="py-16 md:py-24 px-4 md:px-6 bg-[#181818]/90 backdrop-blur-md"
     >
       <div className="container mx-auto max-w-5xl flex flex-col gap-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12 items-start">

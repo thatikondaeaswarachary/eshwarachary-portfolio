@@ -58,7 +58,7 @@ export default function About(): React.JSX.Element {
     <section
       id="about"
       aria-labelledby="skills-heading"
-      className="py-16 md:py-24 px-4 md:px-6 bg-[#000000]"
+      className="py-16 md:py-24 px-4 md:px-6 bg-transparent"
     >
       <div className="container mx-auto max-w-5xl">
         <RevealSection>
@@ -73,7 +73,7 @@ export default function About(): React.JSX.Element {
             {SKILL_GROUPS.map((group) => (
               <article
                 key={group.title}
-                className="min-w-0 bg-[#181818] border border-[#272727] rounded-2xl p-6 flex flex-col gap-4"
+                className="min-w-0 bg-[#181818]/90 backdrop-blur-sm border border-[#272727] rounded-2xl p-6 flex flex-col gap-4"
               >
                 <h3 className="title-2 text-white">{group.title}</h3>
                 <div className="flex flex-wrap gap-2">

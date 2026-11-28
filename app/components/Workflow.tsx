@@ -26,7 +26,7 @@ export default function Workflow(): React.JSX.Element {
     <section
       id="process"
       aria-labelledby="workflow-heading"
-      className="py-16 md:py-24 px-4 md:px-6 bg-[#000000]"
+      className="py-16 md:py-24 px-4 md:px-6 bg-transparent"
     >
       <div className="container mx-auto max-w-5xl">
         <RevealSection>
@@ -44,7 +44,7 @@ export default function Workflow(): React.JSX.Element {
             {WORKFLOW_STEPS.map((item) => (
               <article
                 key={item.step}
-                className="min-w-0 bg-[#181818] border border-[#272727] rounded-2xl p-6 flex flex-col gap-4"
+                className="min-w-0 bg-[#181818]/90 backdrop-blur-sm border border-[#272727] rounded-2xl p-6 flex flex-col gap-4"
               >
                 <span className="w-fit px-2 py-1 rounded bg-[#272727] border border-[#313131] caption-3 text-white font-mono">
                   Step {item.step}

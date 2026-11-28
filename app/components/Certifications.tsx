@@ -657,7 +657,7 @@ export default function Certifications(): React.JSX.Element {
     <section
       id="certifications"
       aria-labelledby="certifications-heading"
-      className="py-16 md:py-24 px-4 md:px-6 bg-[#000000]"
+      className="py-16 md:py-24 px-4 md:px-6 bg-transparent"
     >
       <div className="container mx-auto max-w-5xl">
         <RevealSection>
@@ -685,7 +685,7 @@ export default function Certifications(): React.JSX.Element {
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search credentials"
                 aria-label="Search credentials"
-                className="w-full pl-10 pr-3 py-2 rounded-lg bg-[#181818] border border-[#272727] body-6 text-white placeholder:text-[#9B9B9B] focus:border-white transition-colors duration-300"
+                className="w-full pl-10 pr-3 py-2 rounded-lg bg-[#181818]/90 backdrop-blur-sm border border-[#272727] body-6 text-white placeholder:text-[#9B9B9B] focus:border-white transition-colors duration-300"
               />
             </div>
           </div>
@@ -709,7 +709,7 @@ export default function Certifications(): React.JSX.Element {
                   className={`py-2 px-3 rounded-lg button-xsm md:button-sm cursor-pointer border active:scale-[0.98] transition-[transform,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                     isActive
                       ? "bg-[#313131] border-[#313131] text-white"
-                      : "bg-[#181818] border-[#272727] text-[#9B9B9B] hover:bg-[#272727] hover:text-white"
+                      : "bg-[#181818]/90 border-[#272727] text-[#9B9B9B] hover:bg-[#272727] hover:text-white"
                   }`}
                 >
                   {category} ({counts[category]})
@@ -719,7 +719,7 @@ export default function Certifications(): React.JSX.Element {
           </div>
 
           {displayedCerts.length === 0 ? (
-            <div className="bg-[#181818] border border-[#272727] rounded-2xl p-8 flex flex-col items-start gap-4">
+            <div className="bg-[#181818]/90 backdrop-blur-sm border border-[#272727] rounded-2xl p-8 flex flex-col items-start gap-4">
               <h3 className="title-2 text-white">
                 No matching certifications found
               </h3>
@@ -743,7 +743,7 @@ export default function Certifications(): React.JSX.Element {
               {displayedCerts.map((cert) => (
                 <article
                   key={cert.id}
-                  className="min-w-0 bg-[#181818] hover:bg-[#1F1F1F] border border-[#272727] rounded-2xl p-4 transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] flex flex-col justify-between gap-3"
+                  className="min-w-0 bg-[#181818]/90 backdrop-blur-sm hover:bg-[#1F1F1F] border border-[#272727] rounded-2xl p-4 transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] flex flex-col justify-between gap-3"
                 >
                   <div className="min-w-0 flex flex-col gap-2">
                     <div className="flex flex-wrap items-center justify-between gap-2">

@@ -1,4 +1,5 @@
 import Header from "./components/Header";
+import SpaceBackground from "./components/SpaceBackground";
 import Banner from "./components/Banner";
 import Highlights from "./components/Highlights";
 import TaglineReveal from "./components/TaglineReveal";
@@ -13,7 +14,8 @@ import Footer from "./components/Footer";
 
 export default function Home(): React.JSX.Element {
   return (
-    <div className="min-h-screen bg-[#000000] text-white overflow-x-clip">
+    <div className="relative min-h-screen bg-[#000000] text-white overflow-x-clip">
+      <SpaceBackground />
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] py-2 px-3 rounded-lg bg-[#313131] text-white button-sm"
@@ -21,7 +23,7 @@ export default function Home(): React.JSX.Element {
         Skip to main content
       </a>
       <Header />
-      <main id="main-content" tabIndex={-1} className="outline-none">
+      <main id="main-content" tabIndex={-1} className="relative z-10 outline-none">
         <Banner />
         <Highlights />
         <TaglineReveal />
@@ -33,7 +35,9 @@ export default function Home(): React.JSX.Element {
         <Education />
         <FAQ />
       </main>
-      <Footer />
+      <div className="relative z-10">
+        <Footer />
+      </div>
     </div>
   );
 }

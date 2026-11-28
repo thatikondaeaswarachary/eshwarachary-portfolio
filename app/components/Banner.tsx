@@ -21,15 +21,6 @@ const CAPABILITY_TILES = [
   { label: "Android", detail: "Google Play apps", icon: DeviceMobile },
 ];
 
-const ORBITAL_NODES = [
-  { top: "16%", left: "14%", delay: "0s" },
-  { top: "24%", left: "78%", delay: "1.2s" },
-  { top: "54%", left: "90%", delay: "2.1s" },
-  { top: "70%", left: "12%", delay: "0.8s" },
-  { top: "78%", left: "64%", delay: "1.7s" },
-  { top: "34%", left: "48%", delay: "2.8s" },
-];
-
 export default function Banner(): React.JSX.Element {
   const reticleRef = useRef<HTMLDivElement>(null);
 
@@ -55,63 +46,50 @@ export default function Banner(): React.JSX.Element {
       aria-labelledby="hero-heading"
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
-      className="relative overflow-hidden pt-24 pb-16 md:pb-24 px-4 md:px-6 bg-[#000000]"
+      className="relative overflow-hidden pt-24 pb-16 md:pb-24 px-4 md:px-6 bg-transparent"
     >
-      {/* Animated Architectural Vector Backdrop (Flat surfaces, transform & opacity only) */}
+      {/* Celestial Orbital Overlay over Global Space Canvas */}
       <div
         aria-hidden="true"
         className="pointer-events-none select-none absolute inset-0 z-0 overflow-hidden"
       >
         <svg
-          className="absolute inset-0 w-full h-full opacity-35"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <defs>
-            <pattern
-              id="portfolio-grid"
-              width="64"
-              height="64"
-              patternUnits="userSpaceOnUse"
-            >
-              <path
-                d="M 64 0 L 0 0 0 64"
-                fill="none"
-                stroke="#1F1F1F"
-                strokeWidth="1"
-              />
-            </pattern>
-          </defs>
-          <rect width="100%" height="100%" fill="url(#portfolio-grid)" />
-        </svg>
-
-        <svg
-          viewBox="0 0 800 800"
+          viewBox="0 0 900 900"
           fill="none"
-          className="animate-orbit-slow absolute right-[-220px] top-[-140px] w-[640px] h-[640px] opacity-60"
+          className="animate-orbit-slow absolute right-[-240px] top-[-160px] w-[720px] h-[720px] opacity-65"
         >
           <circle
-            cx="400"
-            cy="400"
+            cx="450"
+            cy="450"
             r="220"
             stroke="#272727"
             strokeWidth="1"
             strokeDasharray="6 10"
           />
           <circle
-            cx="400"
-            cy="400"
-            r="320"
+            cx="450"
+            cy="450"
+            r="310"
             stroke="#313131"
             strokeWidth="1"
             strokeDasharray="2 12"
           />
-          <circle cx="620" cy="400" r="3" fill="#9B9B9B" />
+          <circle
+            cx="450"
+            cy="450"
+            r="410"
+            stroke="#272727"
+            strokeWidth="1"
+          />
+          <circle cx="670" cy="450" r="4" fill="#FFFFFF" />
+          <circle cx="140" cy="450" r="3" fill="#9B9B9B" />
+          <circle cx="450" cy="40" r="2.5" fill="#9B9B9B" />
         </svg>
 
         <svg
           viewBox="0 0 640 640"
           fill="none"
-          className="animate-orbit-reverse absolute left-[-240px] bottom-[-200px] w-[520px] h-[520px] opacity-45"
+          className="animate-orbit-reverse absolute left-[-240px] bottom-[-220px] w-[540px] h-[540px] opacity-50"
         >
           <circle
             cx="320"
@@ -121,26 +99,24 @@ export default function Banner(): React.JSX.Element {
             strokeWidth="1"
             strokeDasharray="4 12"
           />
-          <circle cx="530" cy="320" r="3" fill="#FFFFFF" />
+          <circle
+            cx="320"
+            cy="320"
+            r="285"
+            stroke="#1F1F1F"
+            strokeWidth="1"
+            strokeDasharray="8 16"
+          />
+          <circle cx="530" cy="320" r="3.5" fill="#FFFFFF" />
         </svg>
 
         <div
           ref={reticleRef}
           style={{ opacity: 0 }}
-          className="hidden md:block absolute top-0 left-0 w-80 h-80 rounded-full border border-[#272727] transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:hidden"
-        />
-
-        {ORBITAL_NODES.map((node, index) => (
-          <span
-            key={index}
-            className="animate-twinkle absolute w-1 h-1 rounded-full bg-white"
-            style={{
-              top: node.top,
-              left: node.left,
-              animationDelay: node.delay,
-            }}
-          />
-        ))}
+          className="hidden md:flex items-center justify-center absolute top-0 left-0 w-80 h-80 rounded-full border border-[#313131] transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:hidden"
+        >
+          <div className="w-40 h-40 rounded-full border border-[#272727]" />
+        </div>
 
         <div className="absolute inset-x-0 bottom-0 h-px bg-[#181818] overflow-hidden">
           <div className="animate-beam-sweep w-48 h-full bg-[#313131]" />
@@ -152,7 +128,7 @@ export default function Banner(): React.JSX.Element {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <div className="lg:col-span-7 flex flex-col gap-6">
             <div
-              className="animate-hero-enter w-fit inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#181818] border border-[#272727]"
+              className="animate-hero-enter w-fit inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#181818]/90 backdrop-blur-sm border border-[#272727]"
               style={{ animationDelay: "0ms" }}
             >
               <MapPin
@@ -219,8 +195,8 @@ export default function Banner(): React.JSX.Element {
 
           {/* Interactive Portfolio Visual Card */}
           <div className="lg:col-span-5">
-            <div className="animate-float-card bg-[#181818] border border-[#272727] rounded-3xl p-2 flex flex-col gap-2">
-              <div className="bg-[#1F1F1F] border border-[#272727] rounded-2xl p-4 flex flex-col items-center gap-4">
+            <div className="animate-float-card bg-[#181818]/90 backdrop-blur-md border border-[#272727] rounded-3xl p-2 flex flex-col gap-2">
+              <div className="bg-[#1F1F1F]/90 border border-[#272727] rounded-2xl p-4 flex flex-col items-center gap-4">
                 <div className="w-32 h-32 md:w-36 md:h-36 rounded-lg bg-[#181818] border border-[#272727] p-2 flex items-center justify-center">
                   <Image
                     src="/assets/me.png"
@@ -245,7 +221,7 @@ export default function Banner(): React.JSX.Element {
                   return (
                     <div
                       key={tile.label}
-                      className="bg-[#1F1F1F] border border-[#272727] rounded-2xl p-3 flex flex-col gap-1"
+                      className="bg-[#1F1F1F]/90 border border-[#272727] rounded-2xl p-3 flex flex-col gap-1"
                     >
                       <div className="flex items-center gap-2">
                         <Icon
@@ -266,7 +242,7 @@ export default function Banner(): React.JSX.Element {
                 })}
               </div>
 
-              <div className="bg-[#1F1F1F] border border-[#272727] rounded-2xl p-2 flex flex-wrap items-center justify-between gap-2">
+              <div className="bg-[#1F1F1F]/90 border border-[#272727] rounded-2xl p-2 flex flex-wrap items-center justify-between gap-2">
                 <span className="caption-4 text-[#9B9B9B] pl-2">Top skills</span>
                 <div className="flex flex-wrap gap-1">
                   {TOP_SKILLS.map((skill) => (

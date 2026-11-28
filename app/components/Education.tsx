@@ -56,7 +56,7 @@ export default function Education(): React.JSX.Element {
     <section
       id="education"
       aria-labelledby="education-heading"
-      className="py-16 md:py-24 px-4 md:px-6 bg-[#000000]"
+      className="py-16 md:py-24 px-4 md:px-6 bg-transparent"
     >
       <div className="container mx-auto max-w-5xl">
         <RevealSection>
@@ -71,7 +71,7 @@ export default function Education(): React.JSX.Element {
             {EDUCATION_LIST.map((edu) => (
               <article
                 key={edu.id}
-                className="min-w-0 bg-[#181818] border border-[#272727] rounded-2xl p-6 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6"
+                className="min-w-0 bg-[#181818]/90 backdrop-blur-sm border border-[#272727] rounded-2xl p-6 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6"
               >
                 <p className="md:col-span-3 caption-1 text-white font-mono">
                   {edu.period}

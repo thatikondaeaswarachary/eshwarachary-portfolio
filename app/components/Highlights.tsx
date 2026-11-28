@@ -38,7 +38,7 @@ export default function Highlights(): React.JSX.Element {
     <section
       id="highlights"
       aria-labelledby="highlights-heading"
-      className="py-16 md:py-24 px-4 md:px-6 bg-[#000000]"
+      className="py-16 md:py-24 px-4 md:px-6 bg-transparent"
     >
       <div className="container mx-auto max-w-5xl">
         <RevealSection>
@@ -58,7 +58,7 @@ export default function Highlights(): React.JSX.Element {
               return (
                 <article
                   key={item.title}
-                  className="min-w-0 bg-[#181818] hover:bg-[#1F1F1F] border border-[#272727] rounded-2xl p-6 flex flex-col gap-4 transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                  className="min-w-0 bg-[#181818]/90 backdrop-blur-sm hover:bg-[#1F1F1F] border border-[#272727] rounded-2xl p-6 flex flex-col gap-4 transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
                 >
                   <div className="w-10 h-10 rounded-lg bg-[#272727] border border-[#313131] flex items-center justify-center shrink-0">
                     <Icon
