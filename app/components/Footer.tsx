@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
 import {
   ArrowRight,
@@ -21,27 +20,32 @@ interface SocialLink {
 const SOCIAL_LINKS: SocialLink[] = [
   {
     name: "LinkedIn",
-    handle: "eshwarachary thatikonda",
+    handle: "www.linkedin.com/in/eshwarachary-thatikonda-66468a375",
     href: "https://www.linkedin.com/in/eshwarachary-thatikonda-66468a375",
   },
   {
+    name: "LinkedIn (Profile)",
+    handle: "www.linkedin.com/in/eshwarachary",
+    href: "https://www.linkedin.com/in/eshwarachary",
+  },
+  {
     name: "GitHub",
-    handle: "@thatikondaeaswarachary",
+    handle: "github.com/thatikondaeaswarachary",
     href: "https://github.com/thatikondaeaswarachary",
   },
   {
-    name: "X",
-    handle: "@EThatikond94248",
+    name: "Twitter / X",
+    handle: "x.com/EThatikond94248",
     href: "https://x.com/EThatikond94248",
   },
   {
     name: "Instagram",
-    handle: "@eshwarachary.official",
+    handle: "instagram.com/eshwarachary.official",
     href: "https://www.instagram.com/eshwarachary.official/",
   },
   {
     name: "Facebook",
-    handle: "Profile",
+    handle: "www.facebook.com/share/1CyWoiNGZ5",
     href: "https://www.facebook.com/share/1CyWoiNGZ5/",
   },
 ];
@@ -49,13 +53,13 @@ const SOCIAL_LINKS: SocialLink[] = [
 interface FormErrors {
   name?: string;
   email?: string;
-  details?: string;
+  message?: string;
 }
 
 export default function Footer(): React.JSX.Element {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [details, setDetails] = useState("");
+  const [message, setMessage] = useState("");
   const [errors, setErrors] = useState<FormErrors>({});
   const [status, setStatus] = useState<"idle" | "loading" | "sent">("idle");
 
@@ -67,9 +71,8 @@ export default function Footer(): React.JSX.Element {
     if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
       nextErrors.email = "Enter a valid email address.";
     }
-    if (details.trim().length < 10) {
-      nextErrors.details =
-        "Share at least 10 characters about your project or question.";
+    if (message.trim().length < 5) {
+      nextErrors.message = "Enter a message.";
     }
     return nextErrors;
   };
@@ -86,13 +89,13 @@ export default function Footer(): React.JSX.Element {
     setStatus("loading");
     setTimeout(() => {
       setStatus("sent");
-    }, 350);
+    }, 300);
   };
 
   const mailtoHref = `mailto:thatikondaeshwarachary@gmail.com?subject=${encodeURIComponent(
-    `Project inquiry from ${name.trim() || "Portfolio visitor"}`
+    `Message from ${name.trim() || "Portfolio"}`
   )}&body=${encodeURIComponent(
-    `Name: ${name.trim()}\nEmail: ${email.trim()}\n\nDetails:\n${details.trim()}`
+    `Name: ${name.trim()}\nEmail: ${email.trim()}\n\n${message.trim()}`
   )}`;
 
   return (
@@ -102,24 +105,47 @@ export default function Footer(): React.JSX.Element {
       className="py-16 md:py-24 px-4 md:px-6 bg-[#181818]"
     >
       <div className="container mx-auto max-w-5xl flex flex-col gap-12">
-        {/* Final CTA + Risk Reversal */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12 items-start">
           <div className="lg:col-span-6 flex flex-col gap-6">
             <div className="flex flex-col gap-3 max-w-[680px]">
-              <p className="caption-1 text-[#9B9B9B]">Start project inquiry</p>
+              <p className="caption-1 text-[#9B9B9B]">Contact</p>
               <h2
                 id="contact-heading"
                 className="heading-3 md:heading-2 text-white"
               >
-                Ready to build your next product
+                Eshwarachary Thatikonda
               </h2>
               <p className="body-3 text-[#9B9B9B]">
-                No upfront commitment required for an initial project call.
-                Clear scope and timeline agreed before work begins.
+                Founder of EHBVS SOLUTIONS · Tallada, Telangana, India
               </p>
             </div>
 
             <div className="bg-[#1F1F1F] border border-[#272727] rounded-2xl p-4 flex flex-col gap-3">
+              <div className="flex items-start gap-3">
+                <MapPin
+                  size={18}
+                  weight="regular"
+                  className="text-white shrink-0 mt-0.5"
+                  aria-hidden="true"
+                />
+                <p className="body-6 text-white">
+                  1-22/1, Kalakodima, Tallada, Khammam, Telangana
+                </p>
+              </div>
+              <div className="flex items-center gap-3">
+                <Phone
+                  size={18}
+                  weight="regular"
+                  className="text-white shrink-0"
+                  aria-hidden="true"
+                />
+                <a
+                  href="tel:9494067204"
+                  className="body-5 text-white hover:opacity-80 font-mono transition-opacity duration-300"
+                >
+                  9494067204 (Mobile)
+                </a>
+              </div>
               <div className="flex items-center gap-3">
                 <EnvelopeSimple
                   size={18}
@@ -134,83 +160,58 @@ export default function Footer(): React.JSX.Element {
                   thatikondaeshwarachary@gmail.com
                 </a>
               </div>
-              <div className="flex items-center gap-3">
-                <Phone
-                  size={18}
-                  weight="regular"
-                  className="text-white shrink-0"
-                  aria-hidden="true"
-                />
-                <a
-                  href="tel:9494067204"
-                  className="body-5 text-white hover:opacity-80 font-mono transition-opacity duration-300"
-                >
-                  +91 94940 67204
-                </a>
-              </div>
-              <div className="flex items-start gap-3">
-                <MapPin
-                  size={18}
-                  weight="regular"
-                  className="text-white shrink-0 mt-0.5"
-                  aria-hidden="true"
-                />
-                <p className="body-6 text-[#9B9B9B]">
-                  1 22/1, Kalakodima, Tallada, Khammam, Telangana, India
-                </p>
-              </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 gap-3">
               {SOCIAL_LINKS.map((item) => (
                 <a
                   key={item.name}
                   href={item.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group min-w-0 bg-[#1F1F1F] hover:bg-[#272727] active:scale-[0.98] border border-[#272727] rounded-xl p-3 flex items-center justify-between gap-2 transition-[transform,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                  className="group min-w-0 bg-[#1F1F1F] hover:bg-[#272727] active:scale-[0.98] border border-[#272727] rounded-xl p-3 flex items-center justify-between gap-3 transition-[transform,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
                 >
-                  <span className="title-4 text-white truncate">{item.name}</span>
-                  <span className="inline-flex items-center gap-1 caption-4 text-[#9B9B9B] group-hover:text-white shrink-0">
-                    <span className="truncate max-w-32">{item.handle}</span>
-                    <ArrowUpRight size={14} weight="bold" aria-hidden="true" />
+                  <span className="title-4 text-white shrink-0">{item.name}</span>
+                  <span className="inline-flex items-center gap-1 caption-4 text-[#9B9B9B] group-hover:text-white min-w-0">
+                    <span className="truncate">{item.handle}</span>
+                    <ArrowUpRight size={14} weight="bold" aria-hidden="true" className="shrink-0" />
                   </span>
                 </a>
               ))}
             </div>
           </div>
 
-          {/* Validated Inquiry Form */}
+          {/* Direct Email Composer */}
           <div className="lg:col-span-6 bg-[#1F1F1F] border border-[#272727] rounded-2xl p-6">
             {status === "loading" ? (
               <div
                 aria-busy="true"
-                aria-label="Preparing inquiry"
+                aria-label="Preparing email"
                 className="flex flex-col gap-4 animate-pulse"
               >
                 <div className="h-6 w-48 rounded bg-[#272727]" />
-                <div className="h-4 w-full rounded bg-[#272727]" />
                 <div className="h-10 w-full rounded-lg bg-[#272727]" />
                 <div className="h-10 w-full rounded-lg bg-[#272727]" />
+                <div className="h-24 w-full rounded-lg bg-[#272727]" />
               </div>
             ) : status === "sent" ? (
               <div className="flex flex-col gap-4">
                 <div className="flex items-center gap-2 text-white">
                   <CheckCircle size={20} weight="fill" aria-hidden="true" />
                   <h3 className="title-2 text-white">
-                    Inquiry prepared for Eshwarachary
+                    Email draft ready for Eshwarachary
                   </h3>
                 </div>
                 <p className="body-6 text-[#9B9B9B]">
-                  Your message for Eshwarachary Thatikonda is ready. Open your
-                  mail application to send directly.
+                  Send directly to thatikondaeshwarachary@gmail.com using your
+                  default mail application.
                 </p>
                 <div className="flex flex-wrap gap-3 pt-2">
                   <a
                     href={mailtoHref}
                     className="inline-flex items-center gap-2 py-2 px-3 rounded-lg bg-[#313131] hover:bg-[#272727] active:scale-[0.98] button-md text-white transition-[transform,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
                   >
-                    <span>Open email draft</span>
+                    <span>Open email app</span>
                     <ArrowRight size={16} weight="bold" aria-hidden="true" />
                   </a>
                   <button
@@ -218,29 +219,29 @@ export default function Footer(): React.JSX.Element {
                     onClick={() => {
                       setName("");
                       setEmail("");
-                      setDetails("");
+                      setMessage("");
                       setStatus("idle");
                     }}
                     className="py-2 px-3 rounded-lg bg-[#272727] hover:bg-[#313131] active:scale-[0.98] button-md text-[#9B9B9B] hover:text-white cursor-pointer transition-[transform,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
                   >
-                    Edit details
+                    Reset
                   </button>
                 </div>
               </div>
             ) : (
               <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
-                <h3 className="title-2 text-white">Send a project brief</h3>
+                <h3 className="title-2 text-white">Send a message</h3>
 
                 <div className="flex flex-col gap-2">
-                  <label htmlFor="inquiry-name" className="title-4 text-white">
+                  <label htmlFor="contact-name" className="title-4 text-white">
                     Name
                   </label>
                   <input
-                    id="inquiry-name"
+                    id="contact-name"
                     type="text"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    placeholder="Your full name"
+                    placeholder="Your name"
                     aria-invalid={Boolean(errors.name)}
                     className="w-full px-3 py-2 rounded-lg bg-[#181818] border border-[#272727] body-6 text-white placeholder:text-[#9B9B9B] focus:border-white transition-colors duration-300"
                   />
@@ -253,15 +254,15 @@ export default function Footer(): React.JSX.Element {
                 </div>
 
                 <div className="flex flex-col gap-2">
-                  <label htmlFor="inquiry-email" className="title-4 text-white">
+                  <label htmlFor="contact-email" className="title-4 text-white">
                     Email
                   </label>
                   <input
-                    id="inquiry-email"
+                    id="contact-email"
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="you@company.com"
+                    placeholder="Your email"
                     aria-invalid={Boolean(errors.email)}
                     className="w-full px-3 py-2 rounded-lg bg-[#181818] border border-[#272727] body-6 text-white placeholder:text-[#9B9B9B] focus:border-white transition-colors duration-300"
                   />
@@ -274,22 +275,22 @@ export default function Footer(): React.JSX.Element {
                 </div>
 
                 <div className="flex flex-col gap-2">
-                  <label htmlFor="inquiry-details" className="title-4 text-white">
-                    Project details
+                  <label htmlFor="contact-message" className="title-4 text-white">
+                    Message
                   </label>
                   <textarea
-                    id="inquiry-details"
+                    id="contact-message"
                     rows={4}
-                    value={details}
-                    onChange={(e) => setDetails(e.target.value)}
-                    placeholder="Share your goals, timeline, and stack requirements"
-                    aria-invalid={Boolean(errors.details)}
+                    value={message}
+                    onChange={(e) => setMessage(e.target.value)}
+                    placeholder="Write your message"
+                    aria-invalid={Boolean(errors.message)}
                     className="w-full px-3 py-2 rounded-lg bg-[#181818] border border-[#272727] body-6 text-white placeholder:text-[#9B9B9B] focus:border-white transition-colors duration-300 resize-y"
                   />
-                  {errors.details && (
+                  {errors.message && (
                     <p className="caption-4 text-white flex items-center gap-1">
                       <WarningCircle size={14} weight="fill" aria-hidden="true" />
-                      <span>{errors.details}</span>
+                      <span>{errors.message}</span>
                     </p>
                   )}
                 </div>
@@ -298,7 +299,7 @@ export default function Footer(): React.JSX.Element {
                   type="submit"
                   className="w-full inline-flex items-center justify-center gap-2 py-2 px-3 rounded-lg bg-[#313131] hover:bg-[#272727] active:scale-[0.98] button-md text-white cursor-pointer transition-[transform,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
                 >
-                  <span>Start project inquiry</span>
+                  <span>Compose email</span>
                   <ArrowRight size={16} weight="bold" aria-hidden="true" />
                 </button>
               </form>
@@ -306,25 +307,11 @@ export default function Footer(): React.JSX.Element {
           </div>
         </div>
 
-        {/* Bottom Copyright & Legal Links */}
         <div className="bg-[#1F1F1F] border border-[#272727] rounded-2xl p-4 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="caption-2 text-[#9B9B9B] text-center md:text-left">
             © {new Date().getFullYear()} Eshwarachary Thatikonda · EHBVS Solutions
           </p>
-          <div className="flex items-center gap-6">
-            <Link
-              href="/privacy"
-              className="caption-1 text-[#9B9B9B] hover:text-white transition-colors duration-300"
-            >
-              Privacy policy
-            </Link>
-            <Link
-              href="/terms"
-              className="caption-1 text-[#9B9B9B] hover:text-white transition-colors duration-300"
-            >
-              Terms of use
-            </Link>
-          </div>
+          <p className="caption-2 text-[#9B9B9B]">Tallada, Khammam, Telangana</p>
         </div>
       </div>
     </footer>

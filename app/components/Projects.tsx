@@ -16,13 +16,12 @@ interface Repository {
 const REPOSITORIES: Repository[] = [
   {
     id: 1,
-    name: "Offline-Story-Ai",
-    url: "https://github.com/thatikondaeaswarachary/Offline-Story-Ai",
-    description:
-      "Mythweaver: Offline AI storytelling Android app with native multi language support and dynamic text to speech narration.",
-    language: "JavaScript",
+    name: "AI-Recruitment",
+    url: "https://github.com/thatikondaeaswarachary/AI-Recruitment",
+    language: "Python",
+    license: "MIT License",
     stars: 2,
-    updated: "Updated Jul 13",
+    updated: "Updated on Aug 26",
     featured: true,
   },
   {
@@ -30,10 +29,10 @@ const REPOSITORIES: Repository[] = [
     name: "AI-Machine-Learning-16-Week-Practical-Internship-Program",
     url: "https://github.com/thatikondaeaswarachary/AI-Machine-Learning-16-Week-Practical-Internship-Program",
     description:
-      "16 week practical AI and Machine Learning curriculum and codebase covering deep learning, NLP, and recommendation systems.",
+      "Next Gen Software Hub Pvt. Ltd. · 16 Week Practical AI & Machine Learning Internship Program: Complete Curriculum, Codebase, Deep Learning, NLP, Recommendation",
     language: "Python",
     stars: 1,
-    updated: "Updated recently",
+    updated: "Updated 2 weeks ago",
     featured: true,
   },
   {
@@ -41,31 +40,30 @@ const REPOSITORIES: Repository[] = [
     name: "AI-Circular-E-Waste-Local-Livelihood-Platform",
     url: "https://github.com/thatikondaeaswarachary/AI-Circular-E-Waste-Local-Livelihood-Platform",
     description:
-      "Platform connecting local repair technicians and electronics owners with transparent diagnostics and pricing to reduce electronic waste.",
+      "Millions of tons of electronics and appliances are discarded prematurely due to high repair costs, lack of trustworthy local technicians, and absence of upfront clarity.",
     language: "TypeScript",
     stars: 1,
-    updated: "Updated Jul 22",
+    updated: "Updated on Jul 22",
     featured: true,
   },
   {
     id: 4,
-    name: "AI-Recruitment",
-    url: "https://github.com/thatikondaeaswarachary/AI-Recruitment",
+    name: "Offline-Story-Ai",
+    url: "https://github.com/thatikondaeaswarachary/Offline-Story-Ai",
     description:
-      "Python based AI recruitment pipeline licensed under the MIT License.",
-    language: "Python",
-    license: "MIT License",
+      "Mythweaver: A high performance, fully offline AI storytelling app for Android with native multi language support and dynamic TTS narration.",
+    language: "JavaScript",
     stars: 2,
-    updated: "Updated Aug 26",
+    updated: "Updated on Jul 13",
     featured: true,
   },
   {
     id: 5,
-    name: "ehbvs-employee-management",
-    url: "https://github.com/thatikondaeaswarachary/ehbvs-employee-management",
+    name: "Simple-Blog-Manager",
+    url: "https://github.com/thatikondaeaswarachary/Simple-Blog-Manager",
     language: "JavaScript",
-    stars: 0,
-    updated: "Updated Oct 11",
+    stars: 2,
+    updated: "Updated on Jul 26",
   },
   {
     id: 6,
@@ -73,23 +71,23 @@ const REPOSITORIES: Repository[] = [
     url: "https://github.com/thatikondaeaswarachary/civic-services-portal",
     language: "TypeScript",
     stars: 0,
-    updated: "Updated Sep 22",
+    updated: "Updated on Sep 22",
   },
   {
     id: 7,
+    name: "ehbvs-employee-management",
+    url: "https://github.com/thatikondaeaswarachary/ehbvs-employee-management",
+    language: "JavaScript",
+    stars: 0,
+    updated: "Updated on Oct 11",
+  },
+  {
+    id: 8,
     name: "DevConnect",
     url: "https://github.com/thatikondaeaswarachary/DevConnect",
     language: "CSS",
     stars: 1,
-    updated: "Updated Sep 11",
-  },
-  {
-    id: 8,
-    name: "Simple-Blog-Manager",
-    url: "https://github.com/thatikondaeaswarachary/Simple-Blog-Manager",
-    language: "JavaScript",
-    stars: 2,
-    updated: "Updated Jul 26",
+    updated: "Updated on Sep 11",
   },
   {
     id: 9,
@@ -97,7 +95,14 @@ const REPOSITORIES: Repository[] = [
     url: "https://github.com/thatikondaeaswarachary/Finance-Dashboard-UI",
     language: "JavaScript",
     stars: 2,
-    updated: "Updated Apr 3",
+    updated: "Updated on Apr 3",
+  },
+  {
+    id: 10,
+    name: "-Simple-Blog-Manager",
+    url: "https://github.com/thatikondaeaswarachary/-Simple-Blog-Manager",
+    stars: 1,
+    updated: "Updated on Jul 18",
   },
 ];
 
@@ -129,9 +134,9 @@ export default function Projects(): React.JSX.Element {
         <RevealSection>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
             <div className="flex flex-col gap-3 max-w-[680px]">
-              <p className="caption-1 text-[#9B9B9B]">Open source repositories</p>
+              <p className="caption-1 text-[#9B9B9B]">GitHub · 10 repositories</p>
               <h2 id="projects-heading" className="heading-4 md:heading-3 text-white">
-                Shipped GitHub projects and codebases
+                Repositories
               </h2>
             </div>
             <a
@@ -140,7 +145,7 @@ export default function Projects(): React.JSX.Element {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 py-2 px-3 rounded-lg bg-[#181818] hover:bg-[#272727] active:scale-[0.98] border border-[#272727] button-sm text-white shrink-0 transition-[transform,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] w-fit"
             >
-              <span>View GitHub profile</span>
+              <span>github.com/thatikondaeaswarachary</span>
               <ArrowUpRight size={14} weight="bold" aria-hidden="true" />
             </a>
           </div>

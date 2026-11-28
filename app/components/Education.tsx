@@ -16,37 +16,37 @@ const EDUCATION_LIST: EducationEntry[] = [
     institution: "Woolf",
     degree: "Master of Science, Computer Science",
     period: "Aug 2025 to 2029",
-    skills: ["Front End Development", "Python"],
+    skills: ["Front End Development", "Python (Programming Language)"],
   },
   {
     id: 2,
-    institution: "NxtWave",
-    degree: "Master's degree, Computer Science",
-    period: "Oct 2025 to Jun 2029",
-    skills: ["HTML5", "Full Stack Development"],
+    institution: "Mother Teresa Institute of Science and Technology",
+    degree: "Bachelor's Degree, Artificial intelligence and Machine Learning",
+    period: "Aug 2025 to Aug 2029",
+    description:
+      "Artificial intelligence and machine learning · Full stack developer",
+    skills: ["HTML", "Cascading Style Sheets (CSS)"],
   },
   {
     id: 3,
-    institution: "Mother Teresa Institute of Science and Technology",
-    degree: "Bachelor's Degree, Artificial Intelligence and Machine Learning",
-    period: "Aug 2025 to Aug 2029",
-    description:
-      "Artificial Intelligence and Machine Learning · Full Stack Developer",
-    skills: ["HTML", "CSS", "AI and ML"],
-  },
-  {
-    id: 4,
     institution: "NxtWave of Innovation in Advanced Technologies",
     degree:
-      "Mother Theresa Institute of Technology, Sathupally · Computer Science",
+      "Mother Theresa institute of technology sathupally · Computer Science",
     period: "Jan 2025 to Aug 2029",
-    description: "Learning 4.0 technologies across AI/ML and Full Stack Development",
+    description: "learning 4.0 technologies · AIML FULL stack development",
     skills: ["Front End Development", "React.js"],
   },
   {
+    id: 4,
+    institution: "NxtWave",
+    degree: "Master's degree, Computer Science",
+    period: "Oct 2025 to Jun 2029",
+    skills: ["HTML", "HTML5"],
+  },
+  {
     id: 5,
-    institution: "CV Raman Junior College",
-    degree: "MPC (Mathematics, Physics, Chemistry)",
+    institution: "CV Raman junior College",
+    degree: "M.PC",
     period: "Aug 2023 to Aug 2025",
   },
 ];
@@ -61,9 +61,9 @@ export default function Education(): React.JSX.Element {
       <div className="container mx-auto max-w-5xl">
         <RevealSection>
           <div className="flex flex-col gap-3 mb-10 max-w-[680px]">
-            <p className="caption-1 text-[#9B9B9B]">Education</p>
+            <p className="caption-1 text-[#9B9B9B]">Academic Background</p>
             <h2 id="education-heading" className="heading-4 md:heading-3 text-white">
-              Academic foundations in computer science and AI
+              Education
             </h2>
           </div>
 

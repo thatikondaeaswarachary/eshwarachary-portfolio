@@ -7,43 +7,48 @@ interface SkillGroup {
 
 const SKILL_GROUPS: SkillGroup[] = [
   {
-    title: "Leadership and core",
-    items: [
-      "Founder (EHBVS Solutions)",
-      "SQL",
-      "Machine Learning",
-      "Artificial Intelligence",
-    ],
+    title: "Top Skills",
+    items: ["SQL", "Founder", "Machine Learning"],
   },
   {
-    title: "AI, ML and data",
+    title: "AI, Data and Automation",
     items: [
-      "Python",
-      "Deep Learning",
-      "Natural Language Processing",
+      "Artificial Intelligence (AI)",
+      "Python (Programming Language)",
+      "Natural Language Processing (NLP)",
       "Data Science",
-      "Vertex AI and Gemini",
+      "Deep Learning",
+      "Computer Vision",
+      "Prompt Engineering",
+      "Robotic Process Automation",
     ],
   },
   {
-    title: "Full stack web",
+    title: "Web and Mobile Development",
     items: [
+      "Full Stack Development",
+      "Web Engineering",
+      "Front End Development",
+      "Back End Web Development",
       "React.js",
-      "Next.js",
-      "TypeScript",
-      "JavaScript",
-      "HTML5 and CSS3",
       "MEAN Stack",
+      "JavaScript",
+      "TypeScript",
+      "HTML5",
+      "Cascading Style Sheets (CSS)",
+      "Android Development",
     ],
   },
   {
-    title: "Mobile, cloud and tools",
+    title: "Platforms and Databases",
     items: [
-      "Android (Google Play)",
       "Google Cloud",
       "MongoDB",
+      "Google Play",
       "Automation Anywhere",
-      "Git and GitHub",
+      "Celonis",
+      "WordPress",
+      "Microsoft Excel",
     ],
   },
 ];
@@ -58,9 +63,9 @@ export default function About(): React.JSX.Element {
       <div className="container mx-auto max-w-5xl">
         <RevealSection>
           <div className="flex flex-col gap-3 mb-10 max-w-[680px]">
-            <p className="caption-1 text-[#9B9B9B]">Technical stack</p>
+            <p className="caption-1 text-[#9B9B9B]">Skills</p>
             <h2 id="skills-heading" className="heading-4 md:heading-3 text-white">
-              Core skills across AI, data, web, and Android
+              Top Skills and Technical Capabilities
             </h2>
           </div>
 

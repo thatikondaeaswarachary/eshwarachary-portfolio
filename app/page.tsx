@@ -1,14 +1,10 @@
 import Header from "./components/Header";
 import Banner from "./components/Banner";
-import Benefits from "./components/Benefits";
-import TaglineReveal from "./components/TaglineReveal";
-import Process from "./components/Process";
 import Experience from "./components/Experience";
 import Projects from "./components/Projects";
 import About from "./components/About";
 import Certifications from "./components/Certifications";
 import Education from "./components/Education";
-import FAQ from "./components/FAQ";
 import Footer from "./components/Footer";
 
 export default function Home(): React.JSX.Element {
@@ -23,15 +19,11 @@ export default function Home(): React.JSX.Element {
       <Header />
       <main id="main-content" tabIndex={-1} className="outline-none">
         <Banner />
-        <Benefits />
-        <TaglineReveal />
-        <Process />
         <Experience />
         <Projects />
         <About />
         <Certifications />
         <Education />
-        <FAQ />
       </main>
       <Footer />
     </div>

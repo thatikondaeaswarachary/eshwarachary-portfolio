@@ -2,14 +2,14 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { ArrowRight } from "@phosphor-icons/react/ssr";
 
 const NAV_LINKS = [
-  { href: "#benefits", id: "benefits", label: "Benefits" },
-  { href: "#process", id: "process", label: "How it works" },
   { href: "#experience", id: "experience", label: "Experience" },
-  { href: "#projects", id: "projects", label: "Projects" },
-  { href: "#faq", id: "faq", label: "FAQ" },
+  { href: "#projects", id: "projects", label: "Repositories" },
+  { href: "#about", id: "about", label: "Skills" },
+  { href: "#certifications", id: "certifications", label: "Certifications" },
+  { href: "#education", id: "education", label: "Education" },
+  { href: "#contact", id: "contact", label: "Contact" },
 ];
 
 export default function Header(): React.JSX.Element {
@@ -17,7 +17,7 @@ export default function Header(): React.JSX.Element {
   const [activeId, setActiveId] = useState("home");
 
   useEffect(() => {
-    const sectionIds = ["home", ...NAV_LINKS.map((item) => item.id), "contact"];
+    const sectionIds = ["home", ...NAV_LINKS.map((item) => item.id)];
     const elements = sectionIds
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => el !== null);
@@ -64,7 +64,7 @@ export default function Header(): React.JSX.Element {
       <header className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-fit max-w-[calc(100%-32px)]">
         <nav
           aria-label="Primary navigation"
-          className="flex items-center gap-3 md:gap-6 px-3 py-2 rounded-2xl bg-[#181818]/80 backdrop-blur-md border border-[#272727]"
+          className="flex items-center gap-3 md:gap-6 px-3 py-2 rounded-2xl bg-[#181818]/85 backdrop-blur-md border border-[#272727]"
         >
           <Link
             href="#home"
@@ -80,7 +80,7 @@ export default function Header(): React.JSX.Element {
             </span>
           </Link>
 
-          <ul className="hidden md:flex items-center gap-4 list-none m-0 p-0">
+          <ul className="hidden lg:flex items-center gap-4 list-none m-0 p-0">
             {NAV_LINKS.map((item) => {
               const isCurrent = activeId === item.id;
               return (
@@ -101,18 +101,10 @@ export default function Header(): React.JSX.Element {
             })}
           </ul>
 
-          <Link
-            href="#contact"
-            className="hidden md:inline-flex items-center gap-2 py-2 px-3 rounded-lg bg-[#313131] hover:bg-[#272727] active:scale-[0.98] button-sm text-white whitespace-nowrap transition-[transform,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
-          >
-            <span>Start inquiry</span>
-            <ArrowRight size={14} weight="bold" aria-hidden="true" />
-          </Link>
-
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg bg-[#272727] hover:bg-[#313131] active:scale-[0.98] text-white cursor-pointer transition-[transform,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            className="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg bg-[#272727] hover:bg-[#313131] active:scale-[0.98] text-white cursor-pointer transition-[transform,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
             aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-navigation"
@@ -152,7 +144,7 @@ export default function Header(): React.JSX.Element {
       <div
         id="mobile-navigation"
         aria-hidden={!mobileMenuOpen}
-        className={`md:hidden fixed inset-0 h-dvh z-40 bg-[#000000]/95 backdrop-blur-xl px-6 pt-24 pb-8 flex flex-col justify-between transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        className={`lg:hidden fixed inset-0 h-dvh z-40 bg-[#000000]/95 backdrop-blur-xl px-6 pt-24 pb-8 flex flex-col justify-between transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           mobileMenuOpen
             ? "opacity-100 pointer-events-auto"
             : "opacity-0 pointer-events-none"
@@ -186,24 +178,6 @@ export default function Header(): React.JSX.Element {
             );
           })}
         </ul>
-
-        <div
-          style={{ transitionDelay: mobileMenuOpen ? "360ms" : "0ms" }}
-          className={`transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-opacity motion-reduce:translate-y-0 motion-reduce:delay-0 ${
-            mobileMenuOpen
-              ? "opacity-100 translate-y-0"
-              : "opacity-0 translate-y-6"
-          }`}
-        >
-          <Link
-            href="#contact"
-            onClick={() => setMobileMenuOpen(false)}
-            className="w-full inline-flex items-center justify-center gap-2 py-2 px-3 rounded-lg bg-[#313131] hover:bg-[#272727] active:scale-[0.98] button-md text-white transition-[transform,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
-          >
-            <span>Start project inquiry</span>
-            <ArrowRight size={16} weight="bold" aria-hidden="true" />
-          </Link>
-        </div>
       </div>
     </>
   );

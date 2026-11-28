@@ -17,122 +17,119 @@ const EXPERIENCES: ExperienceItem[] = [
   {
     id: 1,
     company: "EHBVS Solutions",
-    role: "Founder and CEO",
+    role: "Founder & CEO",
     employmentType: "Self employed",
-    period: "Sep 2026 to Present",
+    period: "Sep 2026 to Present · 3 mos",
     location: "Hyderabad, Telangana, India · Remote",
-    description:
-      "Leading company direction, product engineering, and technology initiatives at EHBVS Solutions.",
-    skills: ["Founder"],
+    description: "Founder at EHBVS Solutions",
+    skills: ["founder"],
   },
   {
     id: 2,
     company: "Google Play",
     role: "Android Developer",
     employmentType: "Self employed",
-    period: "Nov 2025 to Present",
+    period: "Nov 2025 to Present · 1 yr 1 mo",
     location: "India",
-    description: "Building and publishing Android mobile applications.",
   },
   {
     id: 3,
     company: "Next Gen Software Hub Pvt. Ltd.",
-    role: "AI and ML Intern",
+    role: "AI/ML",
     employmentType: "Internship",
-    period: "Sep 2026 to Present",
-    location: "Patna, Bihar · Remote",
-    description: "Artificial Intelligence and Machine Learning engineering.",
-    skills: ["Artificial Intelligence", "Machine Learning"],
+    period: "Sep 2026 to Present · 3 mos",
+    location: "Musslapur Haat, Patna, Bihar · Remote",
+    skills: ["Artificial Intelligence (AI)", "Machine Learning"],
   },
   {
     id: 4,
     company: "EWB Edutech Private Limited",
-    role: "Python With AI Intern",
+    role: "Python With AI",
     employmentType: "Internship",
-    period: "Sep 2026 to Present",
-    location: "Visakhapatnam, Andhra Pradesh · Remote",
-    description: "Developing Python and AI powered workflows and solutions.",
-    skills: ["Python", "Artificial Intelligence"],
+    period: "Sep 2026 to Present · 3 mos",
+    location: "Vishakhapatnam, Andhra Pradesh, India · Remote",
+    skills: ["Python (Programming Language)", "Artificial Intelligence (AI)"],
   },
   {
     id: 5,
     company: "SkillCraft Technology",
     role: "AI Engineering Intern",
     employmentType: "Internship",
-    period: "Sep 2026 to Present",
+    period: "Sep 2026 to Present · 3 mos",
     location: "Remote",
-    skills: ["Python", "Artificial Intelligence"],
+    skills: ["Python (Programming Language)", "Artificial Intelligence (AI)"],
   },
   {
     id: 6,
-    company: "Veda Technology",
-    role: "Python Developer",
+    company: "Macky's Tech | Software Development Company",
+    role: "Campus Ambassador",
     employmentType: "Internship",
-    period: "Aug 2026 to Present",
+    period: "Jul 2026 to Present · 5 mos",
     location: "Remote",
-    credential: "Offer Letter",
-    skills: ["Python"],
+    description: "Campus Ambassador Intern at Macky's Tech",
+    skills: ["Brand Ambassador Training", "Mean Stack"],
   },
   {
     id: 7,
-    company: "Macky's Tech",
-    role: "Campus Ambassador",
+    company: "Veda Technology",
+    role: "Python Developer",
     employmentType: "Internship",
-    period: "Jul 2026 to Present",
+    period: "Aug 2026 to Present · 4 mos",
     location: "Remote",
-    skills: ["MEAN Stack", "Brand Ambassador Training"],
+    credential: "Offer letter",
+    skills: ["Python (Programming Language)"],
   },
   {
     id: 8,
     company: "Infosys Springboard",
     role: "Artificial Intelligence Intern",
     employmentType: "Internship",
-    period: "Jun 2026 to Oct 2026",
-    location: "Khammam, Telangana · Remote",
+    period: "Jun 2026 to Oct 2026 · 5 mos",
+    location: "Khammam, Telangana, India · Remote",
     description:
-      "Completed Infosys Springboard Internship 7.0 (B1), building an AI driven Smart Hiring Platform with a Candidate Matching Copilot for recruitment workflows.",
+      "AI Recruitment — Completed Infosys Springboard Internship 7.0 (B1), working on an AI driven Smart Hiring Platform with a Candidate Matching Copilot.",
     credential: "Certificate of Completion",
-    skills: ["Data Science", "NLP"],
+    skills: ["Data Science", "Natural Language Processing (NLP)"],
   },
   {
     id: 9,
     company: "RabTech Academy",
     role: "Full Stack Engineer",
     employmentType: "Internship",
-    period: "Aug 2026 to Sep 2026",
+    period: "Aug 2026 to Sep 2026 · 2 mos",
     location: "Remote",
-    description: "Completed verified remote internship in Full Stack Web Development.",
-    credential: "Letter of Recommendation",
+    description: "Verified remote internship in Full Stack Web Development",
+    credential: "Letter of Recommendation & Offer letter",
     skills: ["Full Stack Development", "Web Engineering"],
   },
   {
     id: 10,
     company: "DevConnect",
-    role: "Frontend Intern",
-    employmentType: "Internship",
-    period: "Aug 2026 to Sep 2026",
-    location: "Khammam, Telangana · Remote",
+    role: "Frontend Internship",
+    period: "Aug 2026 to Sep 2026 · 2 mos",
+    location: "Khammam, Telangana, India · Remote",
     description:
-      "Frontend fundamentals, accessible layouts, state and data management, and project documentation.",
-    credential: "Verified Internship · ID DC VIP 2026 000010",
-    skills: ["HTML", "CSS"],
+      "Frontend fundamentals · Task: accessible layout · Task: state and data · Final project Documentation",
+    credential: "Verified Frontend Internship (DC VIP 2026 000010)",
+    skills: ["HTML", "Cascading Style Sheets (CSS)"],
   },
   {
     id: 11,
-    company: "Apex Plant Software Pvt. Ltd.",
-    role: "Full Stack Web Development Intern",
+    company: "Apex Plant Software Pvt.Ltd",
+    role: "Full Stack Web Development",
     employmentType: "Internship",
-    period: "Aug 2026",
+    period: "Aug 2026 · 1 mo",
     location: "India · Remote",
-    credential: "Offer Letter",
+    credential: "Offer letter",
   },
   {
     id: 12,
     company: "Codomax Digital Solutions",
     role: "Full Stack Engineer",
     employmentType: "Internship",
-    period: "Jul 2026",
+    period: "Jul 2026 · 1 mo",
     location: "India · Remote",
+    description: "Full Stack Developer",
     skills: ["Full Stack Development"],
   },
   {
@@ -140,27 +137,28 @@ const EXPERIENCES: ExperienceItem[] = [
     company: "Uptricks Services Pvt. Ltd.",
     role: "Frontend Developer",
     employmentType: "Internship",
-    period: "Mar 2026 to Apr 2026",
+    period: "Mar 2026 to Apr 2026 · 2 mos",
     location: "Remote",
-    skills: ["Front End Development"],
+    description: "Uptricks Internship · front end developer",
+    skills: ["Front end developer"],
   },
   {
     id: 14,
     company: "Navodita Infotech",
     role: "Frontend Developer",
     employmentType: "Internship",
-    period: "Feb 2026 to Mar 2026",
+    period: "Feb 2026 to Mar 2026 · 2 mos",
     location: "India · Remote",
-    credential: "Internship Certificate",
+    credential: "Certificate for completing front end development internship",
     skills: ["Website Building", "Front End Development"],
   },
   {
     id: 15,
     company: "Bluestock",
-    role: "Software Developer Engineer (SDE)",
+    role: "Software Developer Engineer(SDE)",
     employmentType: "Internship",
-    period: "Feb 2026 to Mar 2026",
-    location: "Pune, Maharashtra · Remote",
+    period: "Feb 2026 to Mar 2026 · 2 mos",
+    location: "Pune City, Maharashtra, India · Remote",
     skills: ["Front End Development", "Back End Web Development"],
   },
 ];
@@ -175,9 +173,9 @@ export default function Experience(): React.JSX.Element {
       <div className="container mx-auto max-w-5xl">
         <RevealSection>
           <div className="flex flex-col gap-3 mb-10 max-w-[680px]">
-            <p className="caption-1 text-[#9B9B9B]">Proof of work</p>
+            <p className="caption-1 text-[#9B9B9B]">Experience</p>
             <h2 id="experience-heading" className="heading-4 md:heading-3 text-white">
-              Experience across 15 engineering and leadership roles
+              Work Experience
             </h2>
           </div>
 
@@ -197,7 +195,7 @@ export default function Experience(): React.JSX.Element {
                 <div className="md:col-span-9 min-w-0 flex flex-col gap-2">
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
                     <h3 className="title-2 text-white">
-                      {item.role} at {item.company}
+                      {item.role} · {item.company}
                     </h3>
                     {item.location && (
                       <span className="caption-5 text-[#9B9B9B]">
@@ -212,7 +210,7 @@ export default function Experience(): React.JSX.Element {
 
                   {item.credential && (
                     <p className="caption-3 text-white font-mono">
-                      Verified: {item.credential}
+                      {item.credential}
                     </p>
                   )}
 
