@@ -47,7 +47,7 @@ export default function Process(): React.JSX.Element {
             {STEPS.map((step) => (
               <article
                 key={step.number}
-                className="min-w-0 bg-[#181818] border border-[#272727] rounded-2xl p-6 flex flex-col gap-4"
+                className="min-w-0 bg-[#181818] hover:bg-[#1F1F1F] hover:-translate-y-1 border border-[#272727] hover:border-[#313131] rounded-2xl p-6 transition-[transform,background-color,border-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] flex flex-col gap-4"
               >
                 <span className="caption-3 text-[#9B9B9B] font-mono">
                   Step {step.number}

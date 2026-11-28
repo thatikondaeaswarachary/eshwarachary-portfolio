@@ -59,7 +59,7 @@ export default function Benefits(): React.JSX.Element {
             {BENEFITS.map((item) => (
               <article
                 key={item.title}
-                className="min-w-0 bg-[#181818] hover:bg-[#1F1F1F] border border-[#272727] rounded-2xl p-6 transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] flex flex-col gap-4"
+                className="min-w-0 bg-[#181818] hover:bg-[#1F1F1F] hover:-translate-y-1 border border-[#272727] hover:border-[#313131] rounded-2xl p-6 transition-[transform,background-color,border-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] flex flex-col gap-4"
               >
                 <div className="w-10 h-10 rounded-lg bg-[#272727] flex items-center justify-center text-white shrink-0">
                   {item.icon}
