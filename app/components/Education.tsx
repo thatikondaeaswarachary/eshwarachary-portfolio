@@ -61,7 +61,7 @@ export default function Education(): React.JSX.Element {
       <div className="container mx-auto max-w-5xl">
         <RevealSection>
           <div className="flex flex-col gap-3 mb-10 max-w-[680px]">
-            <p className="caption-1 text-[#9B9B9B]">Academic Background</p>
+            <p className="caption-1 text-[#9B9B9B]">Academic background</p>
             <h2 id="education-heading" className="heading-4 md:heading-3 text-white">
               Education
             </h2>

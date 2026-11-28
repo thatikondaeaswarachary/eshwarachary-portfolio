@@ -685,7 +685,7 @@ export default function Certifications(): React.JSX.Element {
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search credentials"
                 aria-label="Search credentials"
-                className="w-full pl-8 pr-3 py-2 rounded-lg bg-[#181818] border border-[#272727] body-6 text-white placeholder:text-[#9B9B9B] focus:border-white transition-colors duration-300"
+                className="w-full pl-10 pr-3 py-2 rounded-lg bg-[#181818] border border-[#272727] body-6 text-white placeholder:text-[#9B9B9B] focus:border-white transition-colors duration-300"
               />
             </div>
           </div>

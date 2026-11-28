@@ -2,14 +2,16 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { ArrowRight } from "@phosphor-icons/react/ssr";
 
 const NAV_LINKS = [
+  { href: "#highlights", id: "highlights", label: "Focus" },
+  { href: "#process", id: "process", label: "Workflow" },
   { href: "#experience", id: "experience", label: "Experience" },
   { href: "#projects", id: "projects", label: "Repositories" },
-  { href: "#about", id: "about", label: "Skills" },
   { href: "#certifications", id: "certifications", label: "Certifications" },
   { href: "#education", id: "education", label: "Education" },
-  { href: "#contact", id: "contact", label: "Contact" },
+  { href: "#faq", id: "faq", label: "FAQ" },
 ];
 
 export default function Header(): React.JSX.Element {
@@ -17,7 +19,7 @@ export default function Header(): React.JSX.Element {
   const [activeId, setActiveId] = useState("home");
 
   useEffect(() => {
-    const sectionIds = ["home", ...NAV_LINKS.map((item) => item.id)];
+    const sectionIds = ["home", ...NAV_LINKS.map((item) => item.id), "contact"];
     const elements = sectionIds
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => el !== null);
@@ -101,10 +103,18 @@ export default function Header(): React.JSX.Element {
             })}
           </ul>
 
+          <Link
+            href="#contact"
+            className="hidden lg:inline-flex items-center gap-2 py-2 px-3 rounded-lg bg-[#313131] hover:bg-[#272727] active:scale-[0.98] button-sm text-white whitespace-nowrap transition-[transform,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+          >
+            <span>Contact me</span>
+            <ArrowRight size={14} weight="bold" aria-hidden="true" />
+          </Link>
+
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg bg-[#272727] hover:bg-[#313131] active:scale-[0.98] text-white cursor-pointer transition-[transform,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg bg-[#272727] hover:bg-[#313131] active:scale-[0.98] text-white cursor-pointer transition-[transform,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
             aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-navigation"
@@ -140,7 +150,6 @@ export default function Header(): React.JSX.Element {
         </nav>
       </header>
 
-      {/* Full height mobile menu panel */}
       <div
         id="mobile-navigation"
         aria-hidden={!mobileMenuOpen}
@@ -178,6 +187,24 @@ export default function Header(): React.JSX.Element {
             );
           })}
         </ul>
+
+        <div
+          style={{ transitionDelay: mobileMenuOpen ? "360ms" : "0ms" }}
+          className={`transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-opacity motion-reduce:translate-y-0 motion-reduce:delay-0 ${
+            mobileMenuOpen
+              ? "opacity-100 translate-y-0"
+              : "opacity-0 translate-y-6"
+          }`}
+        >
+          <Link
+            href="#contact"
+            onClick={() => setMobileMenuOpen(false)}
+            className="w-full inline-flex items-center justify-center gap-2 py-2 px-3 rounded-lg bg-[#313131] hover:bg-[#272727] active:scale-[0.98] button-md text-white transition-[transform,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+          >
+            <span>Send a message</span>
+            <ArrowRight size={16} weight="bold" aria-hidden="true" />
+          </Link>
+        </div>
       </div>
     </>
   );

@@ -175,7 +175,7 @@ export default function Experience(): React.JSX.Element {
           <div className="flex flex-col gap-3 mb-10 max-w-[680px]">
             <p className="caption-1 text-[#9B9B9B]">Experience</p>
             <h2 id="experience-heading" className="heading-4 md:heading-3 text-white">
-              Work Experience
+              Work experience
             </h2>
           </div>
 

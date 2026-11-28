@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import {
   ArrowRight,
@@ -72,7 +73,7 @@ export default function Footer(): React.JSX.Element {
       nextErrors.email = "Enter a valid email address.";
     }
     if (message.trim().length < 5) {
-      nextErrors.message = "Enter a message.";
+      nextErrors.message = "Enter a message of at least five characters.";
     }
     return nextErrors;
   };
@@ -116,7 +117,7 @@ export default function Footer(): React.JSX.Element {
                 Eshwarachary Thatikonda
               </h2>
               <p className="body-3 text-[#9B9B9B]">
-                Founder of EHBVS SOLUTIONS · Tallada, Telangana, India
+                Founder of EHBVS Solutions · Tallada, Telangana, India
               </p>
             </div>
 
@@ -311,7 +312,14 @@ export default function Footer(): React.JSX.Element {
           <p className="caption-2 text-[#9B9B9B] text-center md:text-left">
             © {new Date().getFullYear()} Eshwarachary Thatikonda · EHBVS Solutions
           </p>
-          <p className="caption-2 text-[#9B9B9B]">Tallada, Khammam, Telangana</p>
+          <div className="flex items-center gap-4 caption-2 text-[#9B9B9B]">
+            <Link href="/privacy" className="hover:text-white transition-colors duration-300">
+              Privacy
+            </Link>
+            <Link href="/terms" className="hover:text-white transition-colors duration-300">
+              Terms
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

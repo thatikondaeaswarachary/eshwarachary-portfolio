@@ -26,16 +26,15 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: "Eshwarachary Thatikonda | Founder of EHBVS Solutions",
   description:
-    "Portfolio of Eshwarachary Thatikonda, Founder & CEO of EHBVS Solutions. Tallada, Khammam, Telangana, India. Top Skills: SQL, Founder, Machine Learning.",
+    "Portfolio of Eshwarachary Thatikonda, Founder and CEO of EHBVS Solutions in Tallada, Khammam, Telangana, India. Top skills: SQL, Founder, Machine Learning.",
   applicationName: "Eshwarachary Thatikonda",
   category: "technology",
   keywords: [
     "Eshwarachary Thatikonda",
     "EHBVS Solutions",
-    "Founder & CEO",
+    "Founder and CEO",
     "SQL",
     "Machine Learning",
-    "AI/ML",
     "Python",
     "Full Stack Developer",
     "Android Developer",
@@ -67,7 +66,7 @@ export const metadata: Metadata = {
     ...(isPublicUrl ? { url: "/" } : {}),
     title: "Eshwarachary Thatikonda | Founder of EHBVS Solutions",
     description:
-      "Founder & CEO of EHBVS Solutions. Learning full stack development at NxtWave CCBP 4.0 (IRC 4.0). SQL, Machine Learning, Python, and Android.",
+      "Founder and CEO of EHBVS Solutions. Learning full stack development at NxtWave CCBP 4.0 and IRC 4.0. SQL, Machine Learning, Python, and Android.",
     siteName: "Eshwarachary Thatikonda",
     images: [
       {
@@ -82,7 +81,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Eshwarachary Thatikonda | Founder of EHBVS Solutions",
     description:
-      "Founder & CEO of EHBVS Solutions. SQL, Machine Learning, Python, Full Stack, and Android.",
+      "Founder and CEO of EHBVS Solutions. SQL, Machine Learning, Python, Full Stack, and Android.",
     images: ["/assets/me.png"],
   },
   robots: {
@@ -125,7 +124,7 @@ const structuredData = {
       "@type": "Person",
       "@id": "#person",
       name: "Eshwarachary Thatikonda",
-      jobTitle: "Founder & CEO",
+      jobTitle: "Founder and CEO",
       worksFor: {
         "@type": "Organization",
         name: "EHBVS Solutions",
@@ -146,8 +145,8 @@ const structuredData = {
         "Machine Learning",
         "Artificial Intelligence (AI)",
         "Python",
-        "Full-Stack Development",
-        "Front-End Development",
+        "Full Stack Development",
+        "Front End Development",
         "Android Development",
         "React.js",
         "MongoDB",
@@ -163,7 +162,7 @@ const structuredData = {
           name: "NxtWave of Innovation in Advanced Technologies",
         },
         { "@type": "EducationalOrganization", name: "NxtWave" },
-        { "@type": "EducationalOrganization", name: "CV Raman Junior College" },
+        { "@type": "EducationalOrganization", name: "CV Raman junior College" },
       ],
       sameAs: [
         "https://www.linkedin.com/in/eshwarachary-thatikonda-66468a375",
@@ -172,6 +171,43 @@ const structuredData = {
         "https://github.com/thatikondaeaswarachary",
         "https://www.facebook.com/share/1CyWoiNGZ5/",
         "https://www.instagram.com/eshwarachary.official/",
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: [
+        {
+          "@type": "Question",
+          name: "What role and organization does Eshwarachary Thatikonda lead?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Eshwarachary Thatikonda is Founder and CEO at EHBVS Solutions alongside AI, Python, and full stack software roles.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "What are his core technical skills?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Top profile skills are SQL, Founder, and Machine Learning, supported by Python, Artificial Intelligence, React.js, TypeScript, MongoDB, and Android development.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "Where can visitors inspect his repositories and code?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Ten public repositories are hosted on GitHub under thatikondaeaswarachary, including AI-Recruitment, Offline-Story-Ai, and ehbvs-employee-management.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "How can credentials and certifications be verified?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "All 64 earned certifications from AWS, Oracle, Google Cloud, MongoDB, Cisco, Microsoft, Infosys Springboard, NxtWave, and HackerRank include searchable IDs and direct verification links.",
+          },
+        },
       ],
     },
   ],

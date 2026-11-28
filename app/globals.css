@@ -65,18 +65,21 @@
   font-size: 1.25rem;
   line-height: 1.75rem;
   font-weight: 500;
+  text-wrap: balance;
 }
 
 @utility title-2 {
   font-size: 1.125rem;
   line-height: 1.75rem;
   font-weight: 500;
+  text-wrap: balance;
 }
 
 @utility title-3 {
   font-size: 1rem;
   line-height: 1.5rem;
   font-weight: 500;
+  text-wrap: balance;
 }
 
 @utility title-4 {
@@ -226,36 +229,7 @@ img {
   display: block;
 }
 
-/* Hero Architectural Background & Animations */
-.bg-hero-grid {
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
-  background-size: 64px 64px;
-  mask-image: radial-gradient(ellipse 75% 65% at 50% 40%, #000 30%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 40%, #000 30%, transparent 100%);
-}
-
-@keyframes aurora-drift-one {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(48px, -32px, 0) scale(1.08);
-  }
-}
-
-@keyframes aurora-drift-two {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(-44px, 36px, 0) scale(1.1);
-  }
-}
-
+/* Vector-only hero backdrop animations (transform & opacity only, flat dark palette) */
 @keyframes orbit-spin {
   from {
     transform: rotate(0deg);
@@ -277,12 +251,22 @@ img {
 @keyframes twinkle-star {
   0%,
   100% {
-    opacity: 0.15;
+    opacity: 0.18;
     transform: scale(0.85);
   }
   50% {
-    opacity: 0.85;
-    transform: scale(1.25);
+    opacity: 0.9;
+    transform: scale(1.2);
+  }
+}
+
+@keyframes drift-node {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -12px, 0);
   }
 }
 
@@ -292,13 +276,13 @@ img {
     opacity: 0;
   }
   20% {
-    opacity: 0.55;
+    opacity: 0.85;
   }
   80% {
-    opacity: 0.55;
+    opacity: 0.85;
   }
   100% {
-    transform: translate3d(140%, 0, 0);
+    transform: translate3d(260%, 0, 0);
     opacity: 0;
   }
 }
@@ -324,28 +308,24 @@ img {
   }
 }
 
-.animate-aurora-one {
-  animation: aurora-drift-one 18s cubic-bezier(0.22, 1, 0.36, 1) infinite;
-}
-
-.animate-aurora-two {
-  animation: aurora-drift-two 22s cubic-bezier(0.22, 1, 0.36, 1) infinite;
-}
-
 .animate-orbit-slow {
-  animation: orbit-spin 28s linear infinite;
+  animation: orbit-spin 36s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
 .animate-orbit-reverse {
-  animation: orbit-spin-reverse 38s linear infinite;
+  animation: orbit-spin-reverse 48s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
 .animate-twinkle {
   animation: twinkle-star 4.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
+.animate-drift-node {
+  animation: drift-node 9s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
 .animate-beam-sweep {
-  animation: beam-sweep 8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  animation: beam-sweep 7s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
 .animate-hero-enter {
@@ -360,11 +340,10 @@ img {
   html {
     scroll-behavior: auto;
   }
-  .animate-aurora-one,
-  .animate-aurora-two,
   .animate-orbit-slow,
   .animate-orbit-reverse,
   .animate-twinkle,
+  .animate-drift-node,
   .animate-beam-sweep,
   .animate-hero-enter,
   .animate-float-card {
