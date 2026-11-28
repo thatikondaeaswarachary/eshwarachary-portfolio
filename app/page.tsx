@@ -1,29 +1,37 @@
 import Header from "./components/Header";
 import Banner from "./components/Banner";
+import Benefits from "./components/Benefits";
+import TaglineReveal from "./components/TaglineReveal";
+import Process from "./components/Process";
 import Experience from "./components/Experience";
 import Projects from "./components/Projects";
 import About from "./components/About";
 import Certifications from "./components/Certifications";
 import Education from "./components/Education";
+import FAQ from "./components/FAQ";
 import Footer from "./components/Footer";
 
 export default function Home(): React.JSX.Element {
   return (
-    <div className="min-h-screen bg-[#090710] text-zinc-100 overflow-x-clip">
+    <div className="min-h-screen bg-[#000000] text-white overflow-x-clip">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-violet-600 focus:text-white focus:text-sm focus:font-medium"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] py-2 px-3 rounded-lg bg-[#313131] text-white button-sm"
       >
         Skip to main content
       </a>
       <Header />
       <main id="main-content" tabIndex={-1} className="outline-none">
         <Banner />
+        <Benefits />
+        <TaglineReveal />
+        <Process />
         <Experience />
         <Projects />
         <About />
         <Certifications />
         <Education />
+        <FAQ />
       </main>
       <Footer />
     </div>

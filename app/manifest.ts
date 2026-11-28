@@ -4,14 +4,14 @@ export const dynamic = "force-static";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Eshwarachary Thatikonda — Portfolio",
+    name: "Eshwarachary Thatikonda",
     short_name: "Eshwarachary",
     description:
-      "Founder & CEO of EHBVS Solutions | AI/ML, Full Stack, Python, SQL, and Android Developer.",
+      "Founder of EHBVS Solutions. AI/ML, Full Stack, Python, SQL, and Android Engineering.",
     start_url: "/",
     display: "standalone",
-    background_color: "#090710",
-    theme_color: "#090710",
+    background_color: "#000000",
+    theme_color: "#000000",
     icons: [
       {
         src: "/favicon.ico",

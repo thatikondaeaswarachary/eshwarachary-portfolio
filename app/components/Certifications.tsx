@@ -1,6 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { ArrowUpRight, MagnifyingGlass } from "@phosphor-icons/react/ssr";
+import RevealSection from "./RevealSection";
 import SkillBadges from "./SkillBadges";
 
 type CertCategory =
@@ -611,6 +613,7 @@ const INITIAL_ALL_LIMIT = 6;
 
 export default function Certifications(): React.JSX.Element {
   const [selectedCategory, setSelectedCategory] = useState<CertCategory>("All");
+  const [searchQuery, setSearchQuery] = useState("");
   const [showAllInAllTab, setShowAllInAllTab] = useState(false);
 
   const counts = useMemo(() => {
@@ -631,12 +634,22 @@ export default function Certifications(): React.JSX.Element {
   }, []);
 
   const filteredCerts = useMemo(() => {
-    if (selectedCategory === "All") return CERTIFICATIONS;
-    return CERTIFICATIONS.filter((c) => c.category === selectedCategory);
-  }, [selectedCategory]);
+    const q = searchQuery.trim().toLowerCase();
+    return CERTIFICATIONS.filter((c) => {
+      const matchesCategory =
+        selectedCategory === "All" || c.category === selectedCategory;
+      if (!matchesCategory) return false;
+      if (!q) return true;
+      return (
+        c.title.toLowerCase().includes(q) ||
+        c.issuer.toLowerCase().includes(q) ||
+        (c.credentialId ? c.credentialId.toLowerCase().includes(q) : false)
+      );
+    });
+  }, [selectedCategory, searchQuery]);
 
   const displayedCerts =
-    selectedCategory === "All" && !showAllInAllTab
+    selectedCategory === "All" && !searchQuery.trim() && !showAllInAllTab
       ? filteredCerts.slice(0, INITIAL_ALL_LIMIT)
       : filteredCerts;
 
@@ -644,107 +657,146 @@ export default function Certifications(): React.JSX.Element {
     <section
       id="certifications"
       aria-labelledby="certifications-heading"
-      className="py-16 sm:py-24 px-4 sm:px-6 border-b border-white/[0.08]"
+      className="py-16 md:py-24 px-4 md:px-6 bg-[#000000]"
     >
       <div className="container mx-auto max-w-5xl">
-        <div className="mb-8 sm:mb-10">
-          <h2
-            id="certifications-heading"
-            className="text-2xl sm:text-3xl font-semibold tracking-tight text-white"
-          >
-            Licenses &amp; Certifications
-          </h2>
-          <p className="text-sm text-zinc-400 mt-1.5">
-            {CERTIFICATIONS.length} verified credentials across cloud, AI/ML, databases, automation, and hackathons.
-          </p>
-        </div>
-
-        {/* Category Filter Tabs */}
-        <div
-          role="group"
-          aria-label="Filter certifications by category"
-          className="flex flex-wrap gap-2 mb-8"
-        >
-          {CATEGORIES.map((category) => {
-            const isActive = selectedCategory === category;
-            return (
-              <button
-                key={category}
-                type="button"
-                aria-pressed={isActive}
-                onClick={() => {
-                  setSelectedCategory(category);
-                  setShowAllInAllTab(false);
-                }}
-                className={`px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-colors cursor-pointer border ${
-                  isActive
-                    ? "bg-violet-600 border-violet-500 text-white"
-                    : "bg-white/[0.03] border-white/[0.08] text-zinc-300 hover:bg-white/[0.07] hover:text-white"
-                }`}
+        <RevealSection>
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <div className="flex flex-col gap-3 max-w-[680px]">
+              <p className="caption-1 text-[#9B9B9B]">Verified credentials</p>
+              <h2
+                id="certifications-heading"
+                className="heading-4 md:heading-3 text-white"
               >
-                {category} ({counts[category]})
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Certification Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
-          {displayedCerts.map((cert) => (
-            <div
-              key={cert.id}
-              className="min-w-0 bg-[#110e1c] rounded-xl p-4 sm:p-5 border border-white/[0.08] hover:border-white/20 transition-colors flex flex-col justify-between gap-3"
-            >
-              <div className="min-w-0">
-                <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-                  <span className="text-xs font-medium text-violet-300">
-                    {cert.issuer}
-                  </span>
-                  {cert.issued && (
-                    <span className="text-xs text-zinc-500">{cert.issued}</span>
-                  )}
-                </div>
-                <h3 className="text-sm sm:text-base font-semibold text-white leading-snug break-words">
-                  {cert.title}
-                </h3>
-                {cert.credentialId && (
-                  <p className="text-xs text-zinc-500 mt-1.5 [overflow-wrap:anywhere]">
-                    ID: {cert.credentialId}
-                  </p>
-                )}
-                <SkillBadges skills={cert.skills} />
-              </div>
-
-              {cert.credentialUrl && (
-                <div className="pt-2 border-t border-white/[0.06]">
-                  <a
-                    href={cert.credentialUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-xs font-medium text-violet-300 hover:text-violet-200 transition-colors"
-                  >
-                    <span>Verify credential</span>
-                    <span aria-hidden="true">↗</span>
-                  </a>
-                </div>
-              )}
+                {CERTIFICATIONS.length} licenses and technical certifications
+              </h2>
             </div>
-          ))}
-        </div>
 
-        {selectedCategory === "All" && filteredCerts.length > INITIAL_ALL_LIMIT && (
-          <div className="mt-8">
-            <button
-              type="button"
-              onClick={() => setShowAllInAllTab((prev) => !prev)}
-              className="px-4 py-2 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-zinc-200 text-xs sm:text-sm font-medium transition-colors cursor-pointer"
-            >
-              {showAllInAllTab
-                ? "Show fewer certifications"
-                : `Show all ${filteredCerts.length} certifications`}
-            </button>
+            <div className="relative w-full md:w-64">
+              <MagnifyingGlass
+                size={16}
+                weight="regular"
+                aria-hidden="true"
+                className="text-[#9B9B9B] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+              />
+              <input
+                type="search"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search credentials"
+                aria-label="Search credentials"
+                className="w-full pl-8 pr-3 py-2 rounded-lg bg-[#181818] border border-[#272727] body-6 text-white placeholder:text-[#9B9B9B] focus:border-white transition-colors duration-300"
+              />
+            </div>
           </div>
-        )}
+
+          <div
+            role="group"
+            aria-label="Filter certifications by category"
+            className="flex flex-wrap gap-2 mb-8"
+          >
+            {CATEGORIES.map((category) => {
+              const isActive = selectedCategory === category;
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  aria-pressed={isActive}
+                  onClick={() => {
+                    setSelectedCategory(category);
+                    setShowAllInAllTab(false);
+                  }}
+                  className={`py-2 px-3 rounded-lg button-xsm md:button-sm cursor-pointer border active:scale-[0.98] transition-[transform,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    isActive
+                      ? "bg-[#313131] border-[#313131] text-white"
+                      : "bg-[#181818] border-[#272727] text-[#9B9B9B] hover:bg-[#272727] hover:text-white"
+                  }`}
+                >
+                  {category} ({counts[category]})
+                </button>
+              );
+            })}
+          </div>
+
+          {displayedCerts.length === 0 ? (
+            <div className="bg-[#181818] border border-[#272727] rounded-2xl p-8 flex flex-col items-start gap-4">
+              <h3 className="title-2 text-white">
+                No matching certifications found
+              </h3>
+              <p className="body-6 text-[#9B9B9B]">
+                Clear your search or category filter to view all{" "}
+                {CERTIFICATIONS.length} verified credentials.
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setSelectedCategory("All");
+                  setSearchQuery("");
+                }}
+                className="py-2 px-3 rounded-lg bg-[#313131] hover:bg-[#272727] active:scale-[0.98] button-sm text-white cursor-pointer transition-[transform,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              >
+                Reset filters
+              </button>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {displayedCerts.map((cert) => (
+                <article
+                  key={cert.id}
+                  className="min-w-0 bg-[#181818] hover:bg-[#1F1F1F] border border-[#272727] rounded-2xl p-4 transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] flex flex-col justify-between gap-3"
+                >
+                  <div className="min-w-0 flex flex-col gap-2">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="caption-3 text-white">{cert.issuer}</span>
+                      {cert.issued && (
+                        <span className="caption-5 text-[#9B9B9B] font-mono">
+                          {cert.issued}
+                        </span>
+                      )}
+                    </div>
+                    <h3 className="title-3 text-white break-words">
+                      {cert.title}
+                    </h3>
+                    {cert.credentialId && (
+                      <p className="caption-5 text-[#9B9B9B] font-mono [overflow-wrap:anywhere]">
+                        ID {cert.credentialId}
+                      </p>
+                    )}
+                    <SkillBadges skills={cert.skills} className="mt-1" />
+                  </div>
+
+                  {cert.credentialUrl && (
+                    <a
+                      href={cert.credentialUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-fit inline-flex items-center gap-1 caption-3 text-white hover:opacity-80 transition-opacity duration-300"
+                    >
+                      <span>Verify credential</span>
+                      <ArrowUpRight size={14} weight="bold" aria-hidden="true" />
+                    </a>
+                  )}
+                </article>
+              ))}
+            </div>
+          )}
+
+          {selectedCategory === "All" &&
+            !searchQuery.trim() &&
+            filteredCerts.length > INITIAL_ALL_LIMIT && (
+              <div className="mt-8">
+                <button
+                  type="button"
+                  onClick={() => setShowAllInAllTab((prev) => !prev)}
+                  className="py-2 px-3 rounded-lg bg-[#181818] hover:bg-[#272727] active:scale-[0.98] border border-[#272727] button-sm text-white cursor-pointer transition-[transform,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                >
+                  {showAllInAllTab
+                    ? "Show fewer certifications"
+                    : `Show all ${filteredCerts.length} certifications`}
+                </button>
+              </div>
+            )}
+        </RevealSection>
       </div>
     </section>
   );

@@ -1,21 +1,21 @@
 import type { Metadata, Viewport } from "next";
-import { Poppins, Syne } from "next/font/google";
+import { Geist_Mono, Poppins } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 
 import "./globals.css";
 import { getSiteUrl, hasPublicSiteUrl } from "./site";
 
 const poppins = Poppins({
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600"],
   subsets: ["latin"],
   variable: "--font-poppins",
   display: "swap",
 });
 
-const syne = Syne({
-  weight: ["600", "700", "800"],
+const geistMono = Geist_Mono({
+  weight: ["400", "500"],
   subsets: ["latin"],
-  variable: "--font-syne",
+  variable: "--font-geist-mono",
   display: "swap",
 });
 
@@ -25,16 +25,15 @@ const isPublicUrl = hasPublicSiteUrl();
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title:
-    "Eshwarachary Thatikonda - Founder of EHBVS Solutions | AI/ML & Full Stack Developer",
+    "Eshwarachary Thatikonda | AI/ML, Full Stack & Android Engineering",
   description:
-    "Founder & CEO of EHBVS Solutions. Full Stack, AI/ML, Python, SQL, and Android Developer based in Tallada, Khammam, Telangana, India.",
-  applicationName: "Eshwarachary Thatikonda Portfolio",
+    "Founder of EHBVS Solutions. Partner with Eshwarachary Thatikonda to ship AI/ML systems, full stack web products, SQL pipelines, and Android apps.",
+  applicationName: "Eshwarachary Thatikonda",
   category: "technology",
   keywords: [
     "Eshwarachary Thatikonda",
     "EHBVS Solutions",
-    "Founder & CEO",
-    "AI/ML",
+    "AI Engineering",
     "Machine Learning",
     "SQL",
     "Python",
@@ -65,24 +64,24 @@ export const metadata: Metadata = {
     locale: "en_US",
     ...(isPublicUrl ? { url: "/" } : {}),
     title:
-      "Eshwarachary Thatikonda - Founder of EHBVS Solutions | AI/ML & Full Stack Developer",
+      "Eshwarachary Thatikonda | AI/ML, Full Stack & Android Engineering",
     description:
-      "Founder & CEO of EHBVS Solutions. Learning full stack development with 4.0 technologies, AI/ML, Python, and SQL.",
-    siteName: "Eshwarachary Thatikonda Portfolio",
+      "Founder of EHBVS Solutions. Build AI/ML workflows, full stack web platforms, and Android applications.",
+    siteName: "Eshwarachary Thatikonda",
     images: [
       {
         url: "/assets/me.png",
         width: 512,
         height: 512,
-        alt: "Eshwarachary Thatikonda",
+        alt: "Eshwarachary Thatikonda portrait",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Eshwarachary Thatikonda - Founder of EHBVS Solutions",
+    title: "Eshwarachary Thatikonda | AI/ML & Full Stack Engineering",
     description:
-      "Founder & CEO of EHBVS Solutions. AI/ML, Python, SQL & Full Stack Developer.",
+      "Founder of EHBVS Solutions. AI/ML, Python, SQL, and Full Stack Web Engineering.",
     images: ["/assets/me.png"],
   },
   robots: {
@@ -103,7 +102,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
-  themeColor: "#090710",
+  themeColor: "#000000",
   colorScheme: "dark",
 };
 
@@ -113,7 +112,7 @@ const structuredData = {
     {
       "@type": "WebSite",
       "@id": "#website",
-      name: "Eshwarachary Thatikonda Portfolio",
+      name: "Eshwarachary Thatikonda",
       ...(hasPublicSiteUrl() ? { url: siteUrl } : {}),
     },
     {
@@ -135,7 +134,7 @@ const structuredData = {
       telephone: "+91-9494067204",
       address: {
         "@type": "PostalAddress",
-        streetAddress: "1-22/1, Kalakodima, Tallada",
+        streetAddress: "1 22/1, Kalakodima, Tallada",
         addressLocality: "Khammam",
         addressRegion: "Telangana",
         addressCountry: "IN",
@@ -172,6 +171,36 @@ const structuredData = {
         "https://www.instagram.com/eshwarachary.official/",
       ],
     },
+    {
+      "@type": "FAQPage",
+      "@id": "#faq",
+      mainEntity: [
+        {
+          "@type": "Question",
+          name: "What engineering work does Eshwarachary Thatikonda take on?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Eshwarachary leads EHBVS Solutions and builds AI and machine learning systems, full stack web applications in React, Next.js, and TypeScript, SQL data workflows, and Android apps.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "What proven AI and full stack experience backs these projects?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Experience includes founding EHBVS Solutions, publishing on Google Play, completing the Infosys Springboard AI Internship 7.0 on a Smart Hiring Platform, and delivering full stack and front end roles across RabTech Academy, DevConnect, and Next Gen Software Hub.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "Where is Eshwarachary based and how does remote collaboration work?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Based in Tallada, Khammam, Telangana, India, with experience working remotely across teams in Hyderabad, Pune, Patna, and Visakhapatnam.",
+          },
+        },
+      ],
+    },
   ],
 };
 
@@ -182,7 +211,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${poppins.variable} ${syne.variable} font-sans antialiased`}>
+      <body className={`${poppins.variable} ${geistMono.variable} font-sans antialiased`}>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}

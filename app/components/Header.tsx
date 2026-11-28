@@ -2,18 +2,47 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { ArrowRight } from "@phosphor-icons/react/ssr";
 
 const NAV_LINKS = [
-  { href: "#experience", label: "Experience" },
-  { href: "#projects", label: "Projects" },
-  { href: "#about", label: "Skills" },
-  { href: "#certifications", label: "Certifications" },
-  { href: "#education", label: "Education" },
-  { href: "#contact", label: "Contact" },
+  { href: "#benefits", id: "benefits", label: "Benefits" },
+  { href: "#process", id: "process", label: "How it works" },
+  { href: "#experience", id: "experience", label: "Experience" },
+  { href: "#projects", id: "projects", label: "Projects" },
+  { href: "#faq", id: "faq", label: "FAQ" },
 ];
 
 export default function Header(): React.JSX.Element {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [activeId, setActiveId] = useState("home");
+
+  useEffect(() => {
+    const sectionIds = ["home", ...NAV_LINKS.map((item) => item.id), "contact"];
+    const elements = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+
+    if (elements.length === 0 || typeof IntersectionObserver === "undefined") {
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setActiveId(entry.target.id);
+          }
+        }
+      },
+      { rootMargin: "-40% 0px -50% 0px" }
+    );
+
+    for (const el of elements) {
+      observer.observe(el);
+    }
+
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     if (!mobileMenuOpen) return;
@@ -22,82 +51,160 @@ export default function Header(): React.JSX.Element {
         setMobileMenuOpen(false);
       }
     };
+    document.body.style.overflow = "hidden";
     window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", handleKeyDown);
+    };
   }, [mobileMenuOpen]);
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-[#090710]/80 backdrop-blur-md border-b border-white/[0.08]">
-      <nav aria-label="Primary navigation" className="px-4 sm:px-6 py-3.5">
-        <div className="container mx-auto max-w-5xl flex items-center justify-between gap-3">
+    <>
+      <header className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-fit max-w-[calc(100%-32px)]">
+        <nav
+          aria-label="Primary navigation"
+          className="flex items-center gap-3 md:gap-6 px-3 py-2 rounded-2xl bg-[#181818]/80 backdrop-blur-md border border-[#272727]"
+        >
           <Link
             href="#home"
             onClick={() => setMobileMenuOpen(false)}
-            className="group flex items-center gap-2.5 min-w-0"
+            aria-current={activeId === "home" ? "location" : undefined}
+            className="flex items-center gap-2 shrink-0 rounded-lg transition-opacity duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:opacity-80 active:scale-[0.98]"
           >
-            <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-violet-500/25 to-indigo-500/20 border border-violet-400/40 font-display text-xs font-extrabold tracking-wider text-violet-200 group-hover:border-violet-300/70 transition-colors">
+            <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#272727] border border-[#313131] caption-3 text-white font-mono">
               ET
             </span>
-            <span className="font-display text-[13px] sm:text-base lg:text-lg font-bold tracking-tight bg-gradient-to-r from-white via-violet-100 to-violet-300 bg-clip-text text-transparent group-hover:to-white transition-all truncate">
+            <span className="title-4 text-white whitespace-nowrap">
               Eshwarachary Thatikonda
             </span>
           </Link>
 
-          {/* Desktop Navigation */}
-          <ul className="hidden md:flex items-center gap-5 lg:gap-6 list-none m-0 p-0 shrink-0">
-            {NAV_LINKS.map((item) => (
-              <li key={item.href} className="m-0 p-0">
-                <Link
-                  href={item.href}
-                  className="text-zinc-400 hover:text-white transition-colors text-sm font-medium whitespace-nowrap"
-                >
-                  {item.label}
-                </Link>
-              </li>
-            ))}
+          <ul className="hidden md:flex items-center gap-4 list-none m-0 p-0">
+            {NAV_LINKS.map((item) => {
+              const isCurrent = activeId === item.id;
+              return (
+                <li key={item.href} className="m-0 p-0">
+                  <Link
+                    href={item.href}
+                    aria-current={isCurrent ? "location" : undefined}
+                    className={`title-4 whitespace-nowrap transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                      isCurrent
+                        ? "text-white"
+                        : "text-[#9B9B9B] hover:text-white"
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
 
-          {/* Mobile Menu Toggle */}
+          <Link
+            href="#contact"
+            className="hidden md:inline-flex items-center gap-2 py-2 px-3 rounded-lg bg-[#313131] hover:bg-[#272727] active:scale-[0.98] button-sm text-white whitespace-nowrap transition-[transform,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+          >
+            <span>Start inquiry</span>
+            <ArrowRight size={14} weight="bold" aria-hidden="true" />
+          </Link>
+
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-zinc-200 transition-colors cursor-pointer shrink-0"
+            className="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg bg-[#272727] hover:bg-[#313131] active:scale-[0.98] text-white cursor-pointer transition-[transform,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
             aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-navigation"
           >
-            {mobileMenuOpen ? (
-              <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            ) : (
-              <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-              </svg>
-            )}
+            <svg
+              className="w-4 h-4"
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              aria-hidden="true"
+            >
+              <line
+                x1="2"
+                y1="5"
+                x2="14"
+                y2="5"
+                className={`origin-center transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  mobileMenuOpen ? "translate-y-[3px] rotate-45" : ""
+                }`}
+              />
+              <line
+                x1="2"
+                y1="11"
+                x2="14"
+                y2="11"
+                className={`origin-center transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  mobileMenuOpen ? "-translate-y-[3px] -rotate-45" : ""
+                }`}
+              />
+            </svg>
           </button>
-        </div>
+        </nav>
+      </header>
 
-        {/* Mobile Drawer */}
-        {mobileMenuOpen && (
-          <ul
-            id="mobile-navigation"
-            className="md:hidden mt-3 pt-3 pb-1 border-t border-white/[0.08] grid grid-cols-2 gap-2 list-none m-0 px-0"
-          >
-            {NAV_LINKS.map((item) => (
-              <li key={item.href} className="m-0 p-0">
+      {/* Full height mobile menu panel */}
+      <div
+        id="mobile-navigation"
+        aria-hidden={!mobileMenuOpen}
+        className={`md:hidden fixed inset-0 h-dvh z-40 bg-[#000000]/95 backdrop-blur-xl px-6 pt-24 pb-8 flex flex-col justify-between transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          mobileMenuOpen
+            ? "opacity-100 pointer-events-auto"
+            : "opacity-0 pointer-events-none"
+        }`}
+      >
+        <ul className="flex flex-col gap-4 list-none m-0 p-0">
+          {NAV_LINKS.map((item, index) => {
+            const delayMs = Math.min(index * 60, 360);
+            const isCurrent = activeId === item.id;
+            return (
+              <li
+                key={item.href}
+                style={{ transitionDelay: mobileMenuOpen ? `${delayMs}ms` : "0ms" }}
+                className={`m-0 p-0 transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-opacity motion-reduce:translate-y-0 motion-reduce:delay-0 ${
+                  mobileMenuOpen
+                    ? "opacity-100 translate-y-0"
+                    : "opacity-0 translate-y-6"
+                }`}
+              >
                 <Link
                   href={item.href}
+                  aria-current={isCurrent ? "location" : undefined}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="block px-3 py-2 rounded-lg bg-white/[0.03] hover:bg-white/[0.07] border border-white/[0.06] text-zinc-200 hover:text-white text-sm font-medium transition-colors"
+                  className={`block heading-4 py-2 transition-colors duration-300 ${
+                    isCurrent ? "text-white" : "text-[#9B9B9B] hover:text-white"
+                  }`}
                 >
                   {item.label}
                 </Link>
               </li>
-            ))}
-          </ul>
-        )}
-      </nav>
-    </header>
+            );
+          })}
+        </ul>
+
+        <div
+          style={{ transitionDelay: mobileMenuOpen ? "360ms" : "0ms" }}
+          className={`transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-opacity motion-reduce:translate-y-0 motion-reduce:delay-0 ${
+            mobileMenuOpen
+              ? "opacity-100 translate-y-0"
+              : "opacity-0 translate-y-6"
+          }`}
+        >
+          <Link
+            href="#contact"
+            onClick={() => setMobileMenuOpen(false)}
+            className="w-full inline-flex items-center justify-center gap-2 py-2 px-3 rounded-lg bg-[#313131] hover:bg-[#272727] active:scale-[0.98] button-md text-white transition-[transform,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+          >
+            <span>Start project inquiry</span>
+            <ArrowRight size={16} weight="bold" aria-hidden="true" />
+          </Link>
+        </div>
+      </div>
+    </>
   );
 }
