@@ -14,7 +14,7 @@ export default function SkillBadges({
       {skills.map((skill) => (
         <span
           key={skill}
-          className="px-2.5 py-0.5 rounded-full bg-purple-950/80 border border-purple-500/30 text-purple-200 text-xs"
+          className="px-2.5 py-0.5 rounded-md bg-white/[0.04] border border-white/[0.08] text-zinc-300 text-xs"
         >
           {skill}
         </span>

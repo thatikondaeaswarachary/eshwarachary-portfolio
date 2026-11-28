@@ -6,7 +6,7 @@ import "./globals.css";
 import { getSiteUrl, hasPublicSiteUrl } from "./site";
 
 const poppins = Poppins({
-  weight: ["300", "400", "500", "600", "700", "800", "900"],
+  weight: ["400", "500", "600", "700"],
   subsets: ["latin"],
   variable: "--font-poppins",
   display: "swap",
@@ -96,7 +96,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
-  themeColor: "#110720",
+  themeColor: "#090710",
   colorScheme: "dark",
 };
 

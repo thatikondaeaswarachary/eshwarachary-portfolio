@@ -9,10 +9,10 @@ import Footer from "./components/Footer";
 
 export default function Home(): React.JSX.Element {
   return (
-    <div className="min-h-screen bg-[#110720] text-white overflow-x-clip">
+    <div className="min-h-screen bg-[#090710] text-zinc-100 overflow-x-clip">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-purple-600 focus:text-white focus:text-sm focus:font-medium"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-violet-600 focus:text-white focus:text-sm focus:font-medium"
       >
         Skip to main content
       </a>

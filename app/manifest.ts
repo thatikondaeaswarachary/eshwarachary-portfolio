@@ -10,8 +10,8 @@ export default function manifest(): MetadataRoute.Manifest {
       "Founder & CEO of EHBVS Solutions | AI/ML, Full Stack, Python, SQL, and Android Developer.",
     start_url: "/",
     display: "standalone",
-    background_color: "#110720",
-    theme_color: "#110720",
+    background_color: "#090710",
+    theme_color: "#090710",
     icons: [
       {
         src: "/favicon.ico",

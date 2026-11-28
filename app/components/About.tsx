@@ -1,12 +1,25 @@
-import Image from "next/image";
+interface SkillGroup {
+  title: string;
+  items: string[];
+}
 
-const TOP_SKILLS = ["SQL", "Founder", "Machine Learning"];
-
-const CORE_AREAS = [
-  "Full Stack Development (IRC 4.0)",
-  "Python & AI Engineering",
-  "Android Development",
-  "Frontend Architecture & Accessible Layouts",
+const SKILL_GROUPS: SkillGroup[] = [
+  {
+    title: "Leadership & Core",
+    items: ["Founder (EHBVS Solutions)", "SQL", "Machine Learning", "Artificial Intelligence"],
+  },
+  {
+    title: "AI, ML & Data",
+    items: ["Python", "Deep Learning", "Natural Language Processing (NLP)", "Data Science", "Vertex AI & Gemini"],
+  },
+  {
+    title: "Full Stack Web",
+    items: ["React.js", "Next.js", "TypeScript", "JavaScript", "HTML5 & CSS3", "MEAN Stack"],
+  },
+  {
+    title: "Mobile, Cloud & Tools",
+    items: ["Android (Google Play)", "Google Cloud", "MongoDB", "Automation Anywhere", "Git & GitHub"],
+  },
 ];
 
 export default function About(): React.JSX.Element {
@@ -14,49 +27,43 @@ export default function About(): React.JSX.Element {
     <section
       id="about"
       aria-labelledby="skills-heading"
-      className="py-14 sm:py-20 px-4 sm:px-6"
+      className="py-16 sm:py-24 px-4 sm:px-6 border-b border-white/[0.08]"
     >
-      <div className="container mx-auto max-w-6xl">
-        <div className="text-center mb-10 sm:mb-12">
+      <div className="container mx-auto max-w-5xl">
+        <div className="mb-10 sm:mb-12">
           <h2
             id="skills-heading"
-            className="text-2xl sm:text-3xl lg:text-4xl font-semibold max-w-4xl mx-auto text-white leading-snug"
+            className="text-2xl sm:text-3xl font-semibold tracking-tight text-white"
           >
-            Focused on building impactful solutions with{" "}
-            <span className="text-purple-400">AI/ML &amp; Full Stack 4.0</span>
+            Skills &amp; Technical Focus
           </h2>
-          <p className="text-xs sm:text-sm text-white/75 mt-2 max-w-2xl mx-auto">
-            Driven by coding challenges, hands-on IRC 4.0 projects, and
-            continuous innovation
+          <p className="text-sm text-zinc-400 mt-1.5 max-w-2xl">
+            Combining full-stack 4.0 engineering with applied machine learning, SQL, and mobile development.
           </p>
-
-          <div className="mt-6 sm:mt-8 flex flex-wrap justify-center gap-2 sm:gap-3">
-            {TOP_SKILLS.map((skill) => (
-              <span
-                key={skill}
-                className="px-4 py-1.5 sm:px-5 sm:py-2 rounded-full bg-gradient-to-r from-violet-900/70 to-purple-900/70 border border-purple-500/40 text-white text-xs sm:text-sm font-semibold shadow-md shadow-purple-950/50"
-              >
-                {skill}
-              </span>
-            ))}
-            {CORE_AREAS.map((area) => (
-              <span
-                key={area}
-                className="px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-white/5 border border-white/10 text-white/85 text-xs sm:text-sm"
-              >
-                {area}
-              </span>
-            ))}
-          </div>
         </div>
 
-        <Image
-          src="/assets/illustration.png"
-          alt="Full Stack and Technology Stack Illustration"
-          width={800}
-          height={800}
-          className="w-full max-w-2xl h-auto object-contain mx-auto"
-        />
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+          {SKILL_GROUPS.map((group) => (
+            <div
+              key={group.title}
+              className="min-w-0 bg-[#110e1c] rounded-xl p-5 sm:p-6 border border-white/[0.08]"
+            >
+              <h3 className="text-sm font-semibold text-violet-300 mb-3">
+                {group.title}
+              </h3>
+              <div className="flex flex-wrap gap-2">
+                {group.items.map((item) => (
+                  <span
+                    key={item}
+                    className="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/[0.08] text-zinc-200 text-xs sm:text-sm"
+                  >
+                    {item}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );

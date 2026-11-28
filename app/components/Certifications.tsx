@@ -433,7 +433,7 @@ const CERTIFICATIONS: Certification[] = [
     credentialId: "186616390",
     credentialUrl:
       "https://www.credential.net/8cf66212-cad3-4933-9d59-5e28f17c5098",
-    skills: ["App Growth Marketing", "Mobile Marketing", "+1 skill"],
+    skills: ["App Growth Marketing", "Mobile Marketing"],
   },
   {
     id: 49,
@@ -444,11 +444,7 @@ const CERTIFICATIONS: Certification[] = [
     credentialId: "6dFaCnMNf3Dgk9AzP",
     credentialUrl:
       "https://www.theforage.com/completion-certificates/9PBTqmSxAf6zZTseP/io9DzWKe3PTsiS6GG_9PBTqmSxAf6zZTseP_69cb3654cc1b1634577d9012_1782460642858_completion_certificate.pdf",
-    skills: [
-      "Python (Programming Language)",
-      "Web Application Security",
-      "+5 skills",
-    ],
+    skills: ["Python", "Web Application Security"],
   },
   {
     id: 50,
@@ -459,7 +455,7 @@ const CERTIFICATIONS: Certification[] = [
     credentialId: "W5EXriBCEaMAdWb4N",
     credentialUrl:
       "https://www.theforage.com/completion-certificates/9PBTqmSxAf6zZTseP/E9pA6qsdbeyEkp3ti_9PBTqmSxAf6zZTseP_69cb3654cc1b1634577d9012_1782456454291_completion_certificate.pdf",
-    skills: ["Computer Networking", "Data Analysis", "+11 skills"],
+    skills: ["Computer Networking", "Data Analysis"],
   },
   {
     id: 51,
@@ -470,7 +466,7 @@ const CERTIFICATIONS: Certification[] = [
     credentialId: "i9RMTb3BRb7vkn7WT",
     credentialUrl:
       "https://www.theforage.com/completion-certificates/9PBTqmSxAf6zZTseP/udmxiyHeqYQLkTPvf_9PBTqmSxAf6zZTseP_69cb3654cc1b1634577d9012_1782458373666_completion_certificate.pdf",
-    skills: ["Data Structures", "Software Development", "+4 skills"],
+    skills: ["Data Structures", "Software Development"],
   },
   {
     id: 52,
@@ -648,26 +644,26 @@ export default function Certifications(): React.JSX.Element {
     <section
       id="certifications"
       aria-labelledby="certifications-heading"
-      className="py-14 sm:py-20 px-4 sm:px-6"
+      className="py-16 sm:py-24 px-4 sm:px-6 border-b border-white/[0.08]"
     >
-      <div className="container mx-auto max-w-6xl">
-        <div className="text-center mb-8 sm:mb-10">
-          <p className="text-purple-400 text-xs sm:text-sm uppercase tracking-widest font-medium mb-2">
-            Achievements &amp; Credentials ({CERTIFICATIONS.length})
-          </p>
+      <div className="container mx-auto max-w-5xl">
+        <div className="mb-8 sm:mb-10">
           <h2
             id="certifications-heading"
-            className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white"
+            className="text-2xl sm:text-3xl font-semibold tracking-tight text-white"
           >
             Licenses &amp; Certifications
           </h2>
+          <p className="text-sm text-zinc-400 mt-1.5">
+            {CERTIFICATIONS.length} verified credentials across cloud, AI/ML, databases, automation, and hackathons.
+          </p>
         </div>
 
         {/* Category Filter Tabs */}
         <div
           role="group"
           aria-label="Filter certifications by category"
-          className="flex flex-wrap justify-center gap-2 mb-8 sm:mb-10"
+          className="flex flex-wrap gap-2 mb-8"
         >
           {CATEGORIES.map((category) => {
             const isActive = selectedCategory === category;
@@ -680,10 +676,10 @@ export default function Certifications(): React.JSX.Element {
                   setSelectedCategory(category);
                   setShowAllInAllTab(false);
                 }}
-                className={`px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-xs sm:text-sm font-medium transition-all cursor-pointer border ${
+                className={`px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-colors cursor-pointer border ${
                   isActive
-                    ? "bg-purple-600 border-purple-400 text-white shadow-lg shadow-purple-900/50"
-                    : "bg-white/5 border-white/10 text-white/80 hover:bg-white/10 hover:border-purple-500/40"
+                    ? "bg-violet-600 border-violet-500 text-white"
+                    : "bg-white/[0.03] border-white/[0.08] text-zinc-300 hover:bg-white/[0.07] hover:text-white"
                 }`}
               >
                 {category} ({counts[category]})
@@ -693,43 +689,41 @@ export default function Certifications(): React.JSX.Element {
         </div>
 
         {/* Certification Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
           {displayedCerts.map((cert) => (
             <div
               key={cert.id}
-              className="min-w-0 bg-gradient-to-br from-white/5 to-white/10 backdrop-blur-md rounded-2xl p-4 sm:p-5 border border-white/10 hover:border-purple-500/40 shadow-lg transition-colors flex flex-col justify-between"
+              className="min-w-0 bg-[#110e1c] rounded-xl p-4 sm:p-5 border border-white/[0.08] hover:border-white/20 transition-colors flex flex-col justify-between gap-3"
             >
               <div className="min-w-0">
-                <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5 sm:mb-3">
-                  <span className="text-xs font-semibold uppercase tracking-wider text-purple-300">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                  <span className="text-xs font-medium text-violet-300">
                     {cert.issuer}
                   </span>
                   {cert.issued && (
-                    <span className="text-[11px] text-white/60">
-                      {cert.issued}
-                    </span>
+                    <span className="text-xs text-zinc-500">{cert.issued}</span>
                   )}
                 </div>
                 <h3 className="text-sm sm:text-base font-semibold text-white leading-snug break-words">
                   {cert.title}
                 </h3>
                 {cert.credentialId && (
-                  <p className="text-xs text-white/60 mt-2 [overflow-wrap:anywhere]">
-                    Credential ID: {cert.credentialId}
+                  <p className="text-xs text-zinc-500 mt-1.5 [overflow-wrap:anywhere]">
+                    ID: {cert.credentialId}
                   </p>
                 )}
                 <SkillBadges skills={cert.skills} />
               </div>
 
               {cert.credentialUrl && (
-                <div className="mt-4 pt-3 border-t border-white/10">
+                <div className="pt-2 border-t border-white/[0.06]">
                   <a
                     href={cert.credentialUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-medium text-purple-300 hover:text-purple-200 transition-colors"
+                    className="inline-flex items-center gap-1 text-xs font-medium text-violet-300 hover:text-violet-200 transition-colors"
                   >
-                    <span>Show credential</span>
+                    <span>Verify credential</span>
                     <span aria-hidden="true">↗</span>
                   </a>
                 </div>
@@ -739,11 +733,11 @@ export default function Certifications(): React.JSX.Element {
         </div>
 
         {selectedCategory === "All" && filteredCerts.length > INITIAL_ALL_LIMIT && (
-          <div className="text-center mt-8 sm:mt-10">
+          <div className="mt-8">
             <button
               type="button"
               onClick={() => setShowAllInAllTab((prev) => !prev)}
-              className="px-5 py-2.5 sm:px-6 rounded-full bg-purple-950/80 hover:bg-purple-800/80 border border-purple-500/40 text-purple-200 text-xs sm:text-sm font-medium transition-colors cursor-pointer"
+              className="px-4 py-2 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-zinc-200 text-xs sm:text-sm font-medium transition-colors cursor-pointer"
             >
               {showAllInAllTab
                 ? "Show fewer certifications"
