@@ -46,7 +46,7 @@ const EDUCATION_LIST: EducationEntry[] = [
   {
     id: 5,
     institution: "CV Raman junior College",
-    degree: "M.PC",
+    degree: "MPC",
     period: "Aug 2023 to Aug 2025",
   },
 ];
